@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BruteForceClosestPair(P), n = 7 · step by step</title>
+<style>
+:root { --ink:#3F3F3F; --purple:#951A80; --purple-light:#F3E8F2; --teal:#2C7E91;
+  --teal-light:#E2EFEE; --hl:#FFF3D1; --grey:#757679; --grey-light:#EAEAEA; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:#fff; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 40px; }
+h1 { font-size:28px; margin:0 0 4px; }
+.src { color:var(--teal); font-weight:bold; margin:0 0 18px; }
+.grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:20px; }
+@media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+.panel { border:3px solid var(--purple-light); border-radius:14px; padding:16px; }
+ol.code { font-family:"Courier New",monospace; font-size:18px; margin:0; padding-left:2.6em; }
+ol.code li { padding:3px 8px; border-radius:6px; white-space:pre; }
+ol.code li.now { background:var(--hl); outline:2px solid #C98B00; }
+.kw { font-weight:bold; }
+.cmt { font-family:"Courier New",monospace; font-size:16px; color:var(--grey); font-style:italic; margin:0 0 8px; white-space:pre-line; }
+table { border-collapse:collapse; width:100%; font-size:18px; }
+th, td { border-bottom:1px solid var(--grey-light); padding:6px 8px; text-align:right; }
+th { color:var(--purple); text-align:right; }
+.counter { font-size:22px; margin:12px 0 4px; }
+.counter b { color:var(--purple); font-size:30px; }
+.note { min-height:1.6em; font-style:italic; }
+.controls { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 8px; }
+button { font:inherit; font-size:18px; padding:10px 18px; border-radius:10px; border:2px solid var(--purple);
+  background:#fff; color:var(--purple); cursor:pointer; }
+button.primary { background:var(--purple); color:#fff; }
+button:disabled { opacity:.45; cursor:default; }
+button:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+.pos { color:var(--grey); }
+.result { margin-top:10px; font-weight:bold; }
+</style></head>
+<body><nav style="background:#951A80;color:#fff;font:15px/1.4 Arial,sans-serif;padding:10px 18px;display:flex;gap:18px;align-items:center;border-bottom:4px solid #FDC743"><a href="../../steppers.html" style="color:#fff;font-weight:700;text-decoration:none">← All steppers</a><a href="../../index.html" style="color:#fff;text-decoration:none">Home</a><span style="opacity:.85">Algorithms (TAIK12) · Challenges and steppers</span></nav><main>
+<h1>BruteForceClosestPair(P), n = 7</h1>
+<p class="src">ALGORITHM BruteForceClosestPair(P) · Levitin 3.3, squared distances</p>
+<div class="controls" role="group" aria-label="Step controls">
+  <button id="reset">⏮ Start</button>
+  <button id="back">◀ Back</button>
+  <button id="next" class="primary">Next step ▶</button>
+  <button id="play">▶ Play</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+</div>
+<div class="grid">
+  <section class="panel" aria-label="Pseudocode"><p class="cmt" id="cmt"></p><ol class="code" id="code"></ol></section>
+  <section class="panel" aria-label="State">
+    <table><thead><tr id="head"></tr></thead><tbody id="vars"></tbody></table>
+    <p class="counter">squarings: <b id="count">0</b></p>
+    <p class="note" id="note" aria-live="polite"></p>
+    <p class="result" id="result" hidden>closest pair p6, p7, distance sqrt(5) ≈ 2.24 km, after 42 squarings (n(n − 1) = 42) and one square root</p>
+  </section>
+</div>
+<p class="pos">Keys: → or space = next step, ← = back. Every value comes from the same run as the lecture's trace table.</p>
+</main>
+<script>
+const T = {"pseudocode": ["d \u2190 \u221e", "for i \u2190 1 to n \u2212 1 do", "    for j \u2190 i + 1 to n do", "        d \u2190 min(d, (xi \u2212 xj)\u00b2 + (yi \u2212 yj)\u00b2)", "return sqrt(d)"], "columns": ["i", "j", "pi", "pj", "dist\u00b2", "d", "best"], "comments": ["//Finds the distance between the two closest points in the plane by brute force,", "//comparing squared distances (the modification described in Levitin 3.3)", "//Input: A list P of n (n \u2265 2) points p1(x1, y1), . . . , pn(xn, yn)", "//Output: The distance between the closest pair of points"], "steps": [{"line": 1, "state": {"i": "\u2013", "j": "\u2013", "pi": "\u2013", "pj": "\u2013", "dist\u00b2": "\u2013", "d": "\u221e", "best": "\u2013"}, "counter": 0, "note": "d = \u221e"}, {"line": 2, "state": {"i": "1", "j": "\u2013", "pi": "(1, 2)", "pj": "\u2013", "dist\u00b2": "\u2013", "d": "\u221e", "best": "\u2013"}, "counter": 0, "note": "i = 1"}, {"line": 4, "state": {"i": "1", "j": "2", "pi": "(1, 2)", "pj": "(5, 1)", "dist\u00b2": "17", "d": "17", "best": "p1, p2"}, "counter": 2, "note": "p1p2: 17 is smaller: d = 17"}, {"line": 4, "state": {"i": "1", "j": "3", "pi": "(1, 2)", "pj": "(9, 3)", "dist\u00b2": "65", "d": "17", "best": "p1, p2"}, "counter": 4, "note": "p1p3: 65 \u2265 d = 17"}, {"line": 4, "state": {"i": "1", "j": "4", "pi": "(1, 2)", "pj": "(7, 8)", "dist\u00b2": "72", "d": "17", "best": "p1, p2"}, "counter": 6, "note": "p1p4: 72 \u2265 d = 17"}, {"line": 4, "state": {"i": "1", "j": "5", "pi": "(1, 2)", "pj": "(2, 7)", "dist\u00b2": "26", "d": "17", "best": "p1, p2"}, "counter": 8, "note": "p1p5: 26 \u2265 d = 17"}, {"line": 4, "state": {"i": "1", "j": "6", "pi": "(1, 2)", "pj": "(4, 4)", "dist\u00b2": "13", "d": "13", "best": "p1, p6"}, "counter": 10, "note": "p1p6: 13 is smaller: d = 13"}, {"line": 4, "state": {"i": "1", "j": "7", "pi": "(1, 2)", "pj": "(6, 5)", "dist\u00b2": "34", "d": "13", "best": "p1, p6"}, "counter": 12, "note": "p1p7: 34 \u2265 d = 13"}, {"line": 2, "state": {"i": "2", "j": "\u2013", "pi": "(5, 1)", "pj": "\u2013", "dist\u00b2": "\u2013", "d": "13", "best": "p1, p6"}, "counter": 12, "note": "i = 2"}, {"line": 4, "state": {"i": "2", "j": "3", "pi": "(5, 1)", "pj": "(9, 3)", "dist\u00b2": "20", "d": "13", "best": "p1, p6"}, "counter": 14, "note": "p2p3: 20 \u2265 d = 13"}, {"line": 4, "state": {"i": "2", "j": "4", "pi": "(5, 1)", "pj": "(7, 8)", "dist\u00b2": "53", "d": "13", "best": "p1, p6"}, "counter": 16, "note": "p2p4: 53 \u2265 d = 13"}, {"line": 4, "state": {"i": "2", "j": "5", "pi": "(5, 1)", "pj": "(2, 7)", "dist\u00b2": "45", "d": "13", "best": "p1, p6"}, "counter": 18, "note": "p2p5: 45 \u2265 d = 13"}, {"line": 4, "state": {"i": "2", "j": "6", "pi": "(5, 1)", "pj": "(4, 4)", "dist\u00b2": "10", "d": "10", "best": "p2, p6"}, "counter": 20, "note": "p2p6: 10 is smaller: d = 10"}, {"line": 4, "state": {"i": "2", "j": "7", "pi": "(5, 1)", "pj": "(6, 5)", "dist\u00b2": "17", "d": "10", "best": "p2, p6"}, "counter": 22, "note": "p2p7: 17 \u2265 d = 10"}, {"line": 2, "state": {"i": "3", "j": "\u2013", "pi": "(9, 3)", "pj": "\u2013", "dist\u00b2": "\u2013", "d": "10", "best": "p2, p6"}, "counter": 22, "note": "i = 3"}, {"line": 4, "state": {"i": "3", "j": "4", "pi": "(9, 3)", "pj": "(7, 8)", "dist\u00b2": "29", "d": "10", "best": "p2, p6"}, "counter": 24, "note": "p3p4: 29 \u2265 d = 10"}, {"line": 4, "state": {"i": "3", "j": "5", "pi": "(9, 3)", "pj": "(2, 7)", "dist\u00b2": "65", "d": "10", "best": "p2, p6"}, "counter": 26, "note": "p3p5: 65 \u2265 d = 10"}, {"line": 4, "state": {"i": "3", "j": "6", "pi": "(9, 3)", "pj": "(4, 4)", "dist\u00b2": "26", "d": "10", "best": "p2, p6"}, "counter": 28, "note": "p3p6: 26 \u2265 d = 10"}, {"line": 4, "state": {"i": "3", "j": "7", "pi": "(9, 3)", "pj": "(6, 5)", "dist\u00b2": "13", "d": "10", "best": "p2, p6"}, "counter": 30, "note": "p3p7: 13 \u2265 d = 10"}, {"line": 2, "state": {"i": "4", "j": "\u2013", "pi": "(7, 8)", "pj": "\u2013", "dist\u00b2": "\u2013", "d": "10", "best": "p2, p6"}, "counter": 30, "note": "i = 4"}, {"line": 4, "state": {"i": "4", "j": "5", "pi": "(7, 8)", "pj": "(2, 7)", "dist\u00b2": "26", "d": "10", "best": "p2, p6"}, "counter": 32, "note": "p4p5: 26 \u2265 d = 10"}, {"line": 4, "state": {"i": "4", "j": "6", "pi": "(7, 8)", "pj": "(4, 4)", "dist\u00b2": "25", "d": "10", "best": "p2, p6"}, "counter": 34, "note": "p4p6: 25 \u2265 d = 10"}, {"line": 4, "state": {"i": "4", "j": "7", "pi": "(7, 8)", "pj": "(6, 5)", "dist\u00b2": "10", "d": "10", "best": "p2, p6"}, "counter": 36, "note": "p4p7: 10 \u2265 d = 10"}, {"line": 2, "state": {"i": "5", "j": "\u2013", "pi": "(2, 7)", "pj": "\u2013", "dist\u00b2": "\u2013", "d": "10", "best": "p2, p6"}, "counter": 36, "note": "i = 5"}, {"line": 4, "state": {"i": "5", "j": "6", "pi": "(2, 7)", "pj": "(4, 4)", "dist\u00b2": "13", "d": "10", "best": "p2, p6"}, "counter": 38, "note": "p5p6: 13 \u2265 d = 10"}, {"line": 4, "state": {"i": "5", "j": "7", "pi": "(2, 7)", "pj": "(6, 5)", "dist\u00b2": "20", "d": "10", "best": "p2, p6"}, "counter": 40, "note": "p5p7: 20 \u2265 d = 10"}, {"line": 2, "state": {"i": "6", "j": "\u2013", "pi": "(4, 4)", "pj": "\u2013", "dist\u00b2": "\u2013", "d": "10", "best": "p2, p6"}, "counter": 40, "note": "i = 6"}, {"line": 4, "state": {"i": "6", "j": "7", "pi": "(4, 4)", "pj": "(6, 5)", "dist\u00b2": "5", "d": "5", "best": "p6, p7"}, "counter": 42, "note": "p6p7: 5 is smaller: d = 5"}, {"line": 5, "state": {"i": "6", "j": "7", "pi": "(4, 4)", "pj": "(6, 5)", "dist\u00b2": "5", "d": "5", "best": "p6, p7"}, "counter": 42, "note": "return sqrt(5) \u2248 2.236"}]};
+const KW = new Set(["ALGORITHM", "while", "do", "for", "to", "if", "else", "return", "and", "or", "not"]);
+let i = 0, timer = null;
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const code = document.getElementById('code');
+T.pseudocode.forEach((line) => {
+  const li = document.createElement('li');
+  const indent = line.length - line.trimStart().length;
+  li.textContent = '';
+  li.append(' '.repeat(indent));
+  line.trim().split(/(\b\w+\b)/).forEach((tok) => {
+    if (KW.has(tok)) { const b = document.createElement('span'); b.className = 'kw'; b.textContent = tok; li.append(b); }
+    else li.append(tok);
+  });
+  code.append(li);
+});
+document.getElementById('cmt').textContent = (T.comments || []).join('\n');
+document.getElementById('head').innerHTML = '<th>variable</th><th>value</th>';
+function show() {
+  const s = T.steps[i];
+  [...code.children].forEach((li, n) => li.classList.toggle('now', n + 1 === s.line));
+  document.getElementById('vars').innerHTML = T.columns.map((c) =>
+    `<tr><td style="text-align:left">${c}</td><td>${s.state[c] ?? '–'}</td></tr>`).join('');
+  document.getElementById('count').textContent = s.counter;
+  document.getElementById('note').textContent = s.note || '';
+  document.getElementById('pos').textContent = `step ${i} of ${T.steps.length - 1} · line ${s.line}`;
+  document.getElementById('back').disabled = i === 0;
+  document.getElementById('next').disabled = i === T.steps.length - 1;
+  document.getElementById('result').hidden = i !== T.steps.length - 1;
+  if (i === T.steps.length - 1) stop();
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; } document.getElementById('play').textContent = '▶ Play'; }
+document.getElementById('next').onclick = () => { if (i < T.steps.length - 1) { i++; show(); } };
+document.getElementById('back').onclick = () => { stop(); if (i > 0) { i--; show(); } };
+document.getElementById('reset').onclick = () => { stop(); i = 0; show(); };
+const play = document.getElementById('play');
+if (reduce) { play.disabled = true; play.title = 'Play is off because your system asks for reduced motion'; }
+play.onclick = () => {
+  if (timer) { stop(); return; }
+  if (i === T.steps.length - 1) i = 0;
+  play.textContent = '⏸ Pause';
+  timer = setInterval(() => { if (i < T.steps.length - 1) { i++; show(); } else stop(); }, 1100);
+};
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); document.getElementById('next').click(); }
+  if (e.key === 'ArrowLeft') document.getElementById('back').click();
+});
+show();
+</script></body></html>

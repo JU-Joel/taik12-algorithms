@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BruteForceStringMatch: TORPA in TORGGATAN_TORPAGATAN · step by step</title>
+<style>
+:root { --ink:#3F3F3F; --purple:#951A80; --purple-light:#F3E8F2; --teal:#2C7E91;
+  --teal-light:#E2EFEE; --hl:#FFF3D1; --grey:#757679; --grey-light:#EAEAEA; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:#fff; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 40px; }
+h1 { font-size:28px; margin:0 0 4px; }
+.src { color:var(--teal); font-weight:bold; margin:0 0 18px; }
+.grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:20px; }
+@media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+.panel { border:3px solid var(--purple-light); border-radius:14px; padding:16px; }
+ol.code { font-family:"Courier New",monospace; font-size:18px; margin:0; padding-left:2.6em; }
+ol.code li { padding:3px 8px; border-radius:6px; white-space:pre; }
+ol.code li.now { background:var(--hl); outline:2px solid #C98B00; }
+.kw { font-weight:bold; }
+.cmt { font-family:"Courier New",monospace; font-size:16px; color:var(--grey); font-style:italic; margin:0 0 8px; white-space:pre-line; }
+table { border-collapse:collapse; width:100%; font-size:18px; }
+th, td { border-bottom:1px solid var(--grey-light); padding:6px 8px; text-align:right; }
+th { color:var(--purple); text-align:right; }
+.counter { font-size:22px; margin:12px 0 4px; }
+.counter b { color:var(--purple); font-size:30px; }
+.note { min-height:1.6em; font-style:italic; }
+.controls { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 8px; }
+button { font:inherit; font-size:18px; padding:10px 18px; border-radius:10px; border:2px solid var(--purple);
+  background:#fff; color:var(--purple); cursor:pointer; }
+button.primary { background:var(--purple); color:#fff; }
+button:disabled { opacity:.45; cursor:default; }
+button:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+.pos { color:var(--grey); }
+.result { margin-top:10px; font-weight:bold; }
+</style></head>
+<body><nav style="background:#951A80;color:#fff;font:15px/1.4 Arial,sans-serif;padding:10px 18px;display:flex;gap:18px;align-items:center;border-bottom:4px solid #FDC743"><a href="../../steppers.html" style="color:#fff;font-weight:700;text-decoration:none">← All steppers</a><a href="../../index.html" style="color:#fff;text-decoration:none">Home</a><span style="opacity:.85">Algorithms (TAIK12) · Challenges and steppers</span></nav><main>
+<h1>BruteForceStringMatch: TORPA in TORGGATAN_TORPAGATAN</h1>
+<p class="src">ALGORITHM BruteForceStringMatch(T[0..n − 1], P[0..m − 1])</p>
+<div class="controls" role="group" aria-label="Step controls">
+  <button id="reset">⏮ Start</button>
+  <button id="back">◀ Back</button>
+  <button id="next" class="primary">Next step ▶</button>
+  <button id="play">▶ Play</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+</div>
+<div class="grid">
+  <section class="panel" aria-label="Pseudocode"><p class="cmt" id="cmt"></p><ol class="code" id="code"></ol></section>
+  <section class="panel" aria-label="State">
+    <table><thead><tr id="head"></tr></thead><tbody id="vars"></tbody></table>
+    <p class="counter">comparisons: <b id="count">0</b></p>
+    <p class="note" id="note" aria-live="polite"></p>
+    <p class="result" id="result" hidden>match at index 10 after 19 comparisons in 11 shifts</p>
+  </section>
+</div>
+<p class="pos">Keys: → or space = next step, ← = back. Every value comes from the same run as the lecture's trace table.</p>
+</main>
+<script>
+const T = {"pseudocode": ["for i \u2190 0 to n \u2212 m do", "    j \u2190 0", "    while j < m and P[j] = T[i + j] do", "        j \u2190 j + 1", "    if j = m return i", "return \u22121"], "columns": ["i", "j", "T[i + j]", "P[j]", "shifts"], "comments": ["//Implements brute-force string matching", "//Input: An array T[0..n \u2212 1] of n characters representing a text and", "//       an array P[0..m \u2212 1] of m characters representing a pattern", "//Output: The index of the first character in the text that starts a", "//        matching substring or \u22121 if the search is unsuccessful"], "steps": [{"line": 1, "state": {"i": "0", "j": "\u2013", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "1"}, "counter": 0, "note": "align P at i = 0"}, {"line": 2, "state": {"i": "0", "j": "0", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "1"}, "counter": 0, "note": "j = 0"}, {"line": 3, "state": {"i": "0", "j": "0", "T[i + j]": "T", "P[j]": "T", "shifts": "1"}, "counter": 1, "note": "P[0] = T[0] = T"}, {"line": 4, "state": {"i": "0", "j": "1", "T[i + j]": "T", "P[j]": "T", "shifts": "1"}, "counter": 1, "note": "j = 1"}, {"line": 3, "state": {"i": "0", "j": "1", "T[i + j]": "O", "P[j]": "O", "shifts": "1"}, "counter": 2, "note": "P[1] = T[1] = O"}, {"line": 4, "state": {"i": "0", "j": "2", "T[i + j]": "O", "P[j]": "O", "shifts": "1"}, "counter": 2, "note": "j = 2"}, {"line": 3, "state": {"i": "0", "j": "2", "T[i + j]": "R", "P[j]": "R", "shifts": "1"}, "counter": 3, "note": "P[2] = T[2] = R"}, {"line": 4, "state": {"i": "0", "j": "3", "T[i + j]": "R", "P[j]": "R", "shifts": "1"}, "counter": 3, "note": "j = 3"}, {"line": 3, "state": {"i": "0", "j": "3", "T[i + j]": "G", "P[j]": "P", "shifts": "1"}, "counter": 4, "note": "P[3] = P \u2260 T[3] = G: shift"}, {"line": 5, "state": {"i": "0", "j": "3", "T[i + j]": "G", "P[j]": "P", "shifts": "1"}, "counter": 4, "note": "j = 3 < m: next shift"}, {"line": 1, "state": {"i": "1", "j": "\u2013", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "2"}, "counter": 4, "note": "align P at i = 1"}, {"line": 2, "state": {"i": "1", "j": "0", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "2"}, "counter": 4, "note": "j = 0"}, {"line": 3, "state": {"i": "1", "j": "0", "T[i + j]": "O", "P[j]": "T", "shifts": "2"}, "counter": 5, "note": "P[0] = T \u2260 T[1] = O: shift"}, {"line": 5, "state": {"i": "1", "j": "0", "T[i + j]": "O", "P[j]": "T", "shifts": "2"}, "counter": 5, "note": "j = 0 < m: next shift"}, {"line": 1, "state": {"i": "2", "j": "\u2013", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "3"}, "counter": 5, "note": "align P at i = 2"}, {"line": 2, "state": {"i": "2", "j": "0", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "3"}, "counter": 5, "note": "j = 0"}, {"line": 3, "state": {"i": "2", "j": "0", "T[i + j]": "R", "P[j]": "T", "shifts": "3"}, "counter": 6, "note": "P[0] = T \u2260 T[2] = R: shift"}, {"line": 5, "state": {"i": "2", "j": "0", "T[i + j]": "R", "P[j]": "T", "shifts": "3"}, "counter": 6, "note": "j = 0 < m: next shift"}, {"line": 1, "state": {"i": "3", "j": "\u2013", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "4"}, "counter": 6, "note": "align P at i = 3"}, {"line": 2, "state": {"i": "3", "j": "0", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "4"}, "counter": 6, "note": "j = 0"}, {"line": 3, "state": {"i": "3", "j": "0", "T[i + j]": "G", "P[j]": "T", "shifts": "4"}, "counter": 7, "note": "P[0] = T \u2260 T[3] = G: shift"}, {"line": 5, "state": {"i": "3", "j": "0", "T[i + j]": "G", "P[j]": "T", "shifts": "4"}, "counter": 7, "note": "j = 0 < m: next shift"}, {"line": 1, "state": {"i": "4", "j": "\u2013", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "5"}, "counter": 7, "note": "align P at i = 4"}, {"line": 2, "state": {"i": "4", "j": "0", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "5"}, "counter": 7, "note": "j = 0"}, {"line": 3, "state": {"i": "4", "j": "0", "T[i + j]": "G", "P[j]": "T", "shifts": "5"}, "counter": 8, "note": "P[0] = T \u2260 T[4] = G: shift"}, {"line": 5, "state": {"i": "4", "j": "0", "T[i + j]": "G", "P[j]": "T", "shifts": "5"}, "counter": 8, "note": "j = 0 < m: next shift"}, {"line": 1, "state": {"i": "5", "j": "\u2013", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "6"}, "counter": 8, "note": "align P at i = 5"}, {"line": 2, "state": {"i": "5", "j": "0", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "6"}, "counter": 8, "note": "j = 0"}, {"line": 3, "state": {"i": "5", "j": "0", "T[i + j]": "A", "P[j]": "T", "shifts": "6"}, "counter": 9, "note": "P[0] = T \u2260 T[5] = A: shift"}, {"line": 5, "state": {"i": "5", "j": "0", "T[i + j]": "A", "P[j]": "T", "shifts": "6"}, "counter": 9, "note": "j = 0 < m: next shift"}, {"line": 1, "state": {"i": "6", "j": "\u2013", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "7"}, "counter": 9, "note": "align P at i = 6"}, {"line": 2, "state": {"i": "6", "j": "0", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "7"}, "counter": 9, "note": "j = 0"}, {"line": 3, "state": {"i": "6", "j": "0", "T[i + j]": "T", "P[j]": "T", "shifts": "7"}, "counter": 10, "note": "P[0] = T[6] = T"}, {"line": 4, "state": {"i": "6", "j": "1", "T[i + j]": "T", "P[j]": "T", "shifts": "7"}, "counter": 10, "note": "j = 1"}, {"line": 3, "state": {"i": "6", "j": "1", "T[i + j]": "A", "P[j]": "O", "shifts": "7"}, "counter": 11, "note": "P[1] = O \u2260 T[7] = A: shift"}, {"line": 5, "state": {"i": "6", "j": "1", "T[i + j]": "A", "P[j]": "O", "shifts": "7"}, "counter": 11, "note": "j = 1 < m: next shift"}, {"line": 1, "state": {"i": "7", "j": "\u2013", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "8"}, "counter": 11, "note": "align P at i = 7"}, {"line": 2, "state": {"i": "7", "j": "0", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "8"}, "counter": 11, "note": "j = 0"}, {"line": 3, "state": {"i": "7", "j": "0", "T[i + j]": "A", "P[j]": "T", "shifts": "8"}, "counter": 12, "note": "P[0] = T \u2260 T[7] = A: shift"}, {"line": 5, "state": {"i": "7", "j": "0", "T[i + j]": "A", "P[j]": "T", "shifts": "8"}, "counter": 12, "note": "j = 0 < m: next shift"}, {"line": 1, "state": {"i": "8", "j": "\u2013", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "9"}, "counter": 12, "note": "align P at i = 8"}, {"line": 2, "state": {"i": "8", "j": "0", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "9"}, "counter": 12, "note": "j = 0"}, {"line": 3, "state": {"i": "8", "j": "0", "T[i + j]": "N", "P[j]": "T", "shifts": "9"}, "counter": 13, "note": "P[0] = T \u2260 T[8] = N: shift"}, {"line": 5, "state": {"i": "8", "j": "0", "T[i + j]": "N", "P[j]": "T", "shifts": "9"}, "counter": 13, "note": "j = 0 < m: next shift"}, {"line": 1, "state": {"i": "9", "j": "\u2013", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "10"}, "counter": 13, "note": "align P at i = 9"}, {"line": 2, "state": {"i": "9", "j": "0", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "10"}, "counter": 13, "note": "j = 0"}, {"line": 3, "state": {"i": "9", "j": "0", "T[i + j]": "_", "P[j]": "T", "shifts": "10"}, "counter": 14, "note": "P[0] = T \u2260 T[9] = _: shift"}, {"line": 5, "state": {"i": "9", "j": "0", "T[i + j]": "_", "P[j]": "T", "shifts": "10"}, "counter": 14, "note": "j = 0 < m: next shift"}, {"line": 1, "state": {"i": "10", "j": "\u2013", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "11"}, "counter": 14, "note": "align P at i = 10"}, {"line": 2, "state": {"i": "10", "j": "0", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "11"}, "counter": 14, "note": "j = 0"}, {"line": 3, "state": {"i": "10", "j": "0", "T[i + j]": "T", "P[j]": "T", "shifts": "11"}, "counter": 15, "note": "P[0] = T[10] = T"}, {"line": 4, "state": {"i": "10", "j": "1", "T[i + j]": "T", "P[j]": "T", "shifts": "11"}, "counter": 15, "note": "j = 1"}, {"line": 3, "state": {"i": "10", "j": "1", "T[i + j]": "O", "P[j]": "O", "shifts": "11"}, "counter": 16, "note": "P[1] = T[11] = O"}, {"line": 4, "state": {"i": "10", "j": "2", "T[i + j]": "O", "P[j]": "O", "shifts": "11"}, "counter": 16, "note": "j = 2"}, {"line": 3, "state": {"i": "10", "j": "2", "T[i + j]": "R", "P[j]": "R", "shifts": "11"}, "counter": 17, "note": "P[2] = T[12] = R"}, {"line": 4, "state": {"i": "10", "j": "3", "T[i + j]": "R", "P[j]": "R", "shifts": "11"}, "counter": 17, "note": "j = 3"}, {"line": 3, "state": {"i": "10", "j": "3", "T[i + j]": "P", "P[j]": "P", "shifts": "11"}, "counter": 18, "note": "P[3] = T[13] = P"}, {"line": 4, "state": {"i": "10", "j": "4", "T[i + j]": "P", "P[j]": "P", "shifts": "11"}, "counter": 18, "note": "j = 4"}, {"line": 3, "state": {"i": "10", "j": "4", "T[i + j]": "A", "P[j]": "A", "shifts": "11"}, "counter": 19, "note": "P[4] = T[14] = A"}, {"line": 4, "state": {"i": "10", "j": "5", "T[i + j]": "A", "P[j]": "A", "shifts": "11"}, "counter": 19, "note": "j = 5"}, {"line": 5, "state": {"i": "10", "j": "5", "T[i + j]": "\u2013", "P[j]": "\u2013", "shifts": "11"}, "counter": 19, "note": "j = m = 5: return 10"}]};
+const KW = new Set(["ALGORITHM", "while", "do", "for", "to", "if", "else", "return", "and", "or", "not"]);
+let i = 0, timer = null;
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const code = document.getElementById('code');
+T.pseudocode.forEach((line) => {
+  const li = document.createElement('li');
+  const indent = line.length - line.trimStart().length;
+  li.textContent = '';
+  li.append(' '.repeat(indent));
+  line.trim().split(/(\b\w+\b)/).forEach((tok) => {
+    if (KW.has(tok)) { const b = document.createElement('span'); b.className = 'kw'; b.textContent = tok; li.append(b); }
+    else li.append(tok);
+  });
+  code.append(li);
+});
+document.getElementById('cmt').textContent = (T.comments || []).join('\n');
+document.getElementById('head').innerHTML = '<th>variable</th><th>value</th>';
+function show() {
+  const s = T.steps[i];
+  [...code.children].forEach((li, n) => li.classList.toggle('now', n + 1 === s.line));
+  document.getElementById('vars').innerHTML = T.columns.map((c) =>
+    `<tr><td style="text-align:left">${c}</td><td>${s.state[c] ?? '–'}</td></tr>`).join('');
+  document.getElementById('count').textContent = s.counter;
+  document.getElementById('note').textContent = s.note || '';
+  document.getElementById('pos').textContent = `step ${i} of ${T.steps.length - 1} · line ${s.line}`;
+  document.getElementById('back').disabled = i === 0;
+  document.getElementById('next').disabled = i === T.steps.length - 1;
+  document.getElementById('result').hidden = i !== T.steps.length - 1;
+  if (i === T.steps.length - 1) stop();
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; } document.getElementById('play').textContent = '▶ Play'; }
+document.getElementById('next').onclick = () => { if (i < T.steps.length - 1) { i++; show(); } };
+document.getElementById('back').onclick = () => { stop(); if (i > 0) { i--; show(); } };
+document.getElementById('reset').onclick = () => { stop(); i = 0; show(); };
+const play = document.getElementById('play');
+if (reduce) { play.disabled = true; play.title = 'Play is off because your system asks for reduced motion'; }
+play.onclick = () => {
+  if (timer) { stop(); return; }
+  if (i === T.steps.length - 1) i = 0;
+  play.textContent = '⏸ Pause';
+  timer = setInterval(() => { if (i < T.steps.length - 1) { i++; show(); } else stop(); }, 1100);
+};
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); document.getElementById('next').click(); }
+  if (e.key === 'ArrowLeft') document.getElementById('back').click();
+});
+show();
+</script></body></html>
