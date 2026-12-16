@@ -98,6 +98,27 @@
     "text": "Lecture 4: Brute force\n\nBubbleSort on 89, 45, 68, 90, 29, 34, 17\nBubbleSort on a sorted list\nBruteForceClosestPair(P), n = 7\nBruteForceConvexHull(P), n = 7\nBruteForceStringMatch: NOT in NOBODY_NOTICED_HIM\nBruteForceStringMatch: TORPA in TORGGATAN_TORPAGATAN\nSelectionSort on 89, 45, 68, 90, 29, 34, 17\nSelectionSort on six delivery deadlines\nSequentialSearch2(A, 90342), n = 5\nSequentialSearch2(A, 70001), n = 5"
   },
   {
+    "objectID": "steppers.html#lecture-5-exhaustive-search",
+    "href": "steppers.html#lecture-5-exhaustive-search",
+    "title": "Step through the algorithms",
+    "section": "Lecture 5: Exhaustive search",
+    "text": "Lecture 5: Exhaustive search\n\nBFS on the graph of Figure 3.11\nBFS on the delivery road graph\nDFS on the graph of Figure 3.10\nDFS on the road graph, p’s list as s, q\nDFS on the delivery road graph"
+  },
+  {
+    "objectID": "steppers.html#lecture-6-decrease-and-conquer",
+    "href": "steppers.html#lecture-6-decrease-and-conquer",
+    "title": "Step through the algorithms",
+    "section": "Lecture 6: Decrease and conquer",
+    "text": "Lecture 6: Decrease and conquer\n\nBinarySearch for K = 70 in the book’s array\nBinarySearch for id 1600 (not in the list)\nBinarySearch for 1640 in an unsorted copy\nInsertionSort on 89, 45, 68, 90, 29, 34, 17\nInsertionSort on the deadlines with two late orders\nQuickselect for the median of 4, 1, 10, 8, 7, 12, 9, 2, 15\nQuickselect for the median delivery time\nTopological sorting by DFS: the five courses of Figure 4.6\nThe loading plan with manifest before scan\nTopological sorting by DFS: the loading plan"
+  },
+  {
+    "objectID": "steppers.html#lecture-7-mergesort-and-quicksort",
+    "href": "steppers.html#lecture-7-mergesort-and-quicksort",
+    "title": "Step through the algorithms",
+    "section": "Lecture 7: Mergesort and quicksort",
+    "text": "Lecture 7: Mergesort and quicksort\n\nHoarePartition, the first call of Figure 5.3\nHoarePartition on the deadlines 8 10 7 10 8 9 7 8\nLomutoPartition on the deadlines 8 10 7 10 8 9 7 8\nMerge, the last call of Figure 5.2: B = 2 3 8 9, C = 1 4 5 7\nMergesort on 8, 3, 2, 9, 7, 1, 5, 4 (Figure 5.2)\nMergesort on tonight’s orders, by deadline\nQuicksort on 5, 3, 1, 9, 8, 2, 4, 7 (Figure 5.3)\nQuicksort on tonight’s orders, by deadline\nQuicksort on reverse ordered input 8, …, 1\nQuicksort on sorted input 1, …, 8"
+  },
+  {
     "objectID": "kattis.html",
     "href": "kattis.html",
     "title": "Kattis practice",
@@ -291,7 +312,7 @@
     "href": "index.html#the-plan",
     "title": "See it run. Count it. Beat it.",
     "section": "The plan",
-    "text": "The plan\n\n\n\nSession\nWeek\nLectures\nChallenge\n\n\n\n\nE1\n3\n1-3\nMake Euclid work hardest\n\n\nE2\n4\n4-5\nThe slowest search\n\n\nE3\n5\n6-8\nThe tallest and the bushiest tree\n\n\nE4\n7\n9-11\nJam the hash table\n\n\nE5\n8\n12-13\nCoins that fool greedy\n\n\nE6\n9\n14-15\nFool the nearest neighbour\n\n\nL5-E6\n3-9\n5-15\nThe delivery route (runs all course)\n\n\n\nUpdated 2026-11-29."
+    "text": "The plan\n\n\n\nSession\nWeek\nLectures\nChallenge\n\n\n\n\nE1\n3\n1-3\nMake Euclid work hardest\n\n\nE2\n4\n4-5\nThe slowest search\n\n\nE3\n5\n6-8\nThe tallest and the bushiest tree\n\n\nE4\n7\n9-11\nJam the hash table\n\n\nE5\n8\n12-13\nCoins that fool greedy\n\n\nE6\n9\n14-15\nFool the nearest neighbour\n\n\nL5-E6\n3-9\n5-15\nThe delivery route (runs all course)\n\n\n\nUpdated 2026-12-16."
   },
   {
     "objectID": "session-e5.html",

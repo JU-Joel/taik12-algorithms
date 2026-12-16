@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BFS on the delivery road graph · step by step</title>
+<style>
+:root { --ink:#3F3F3F; --purple:#951A80; --purple-light:#F3E8F2; --teal:#2C7E91;
+  --teal-light:#E2EFEE; --hl:#FFF3D1; --grey:#757679; --grey-light:#EAEAEA; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:#fff; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 40px; }
+h1 { font-size:28px; margin:0 0 4px; }
+.src { color:var(--teal); font-weight:bold; margin:0 0 18px; }
+.grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:20px; }
+@media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+.panel { border:3px solid var(--purple-light); border-radius:14px; padding:16px; }
+ol.code { font-family:"Courier New",monospace; font-size:18px; margin:0; padding-left:2.6em; }
+ol.code li { padding:3px 8px; border-radius:6px; white-space:pre; }
+ol.code li.now { background:var(--hl); outline:2px solid #C98B00; }
+.kw { font-weight:bold; }
+.cmt { font-family:"Courier New",monospace; font-size:16px; color:var(--grey); font-style:italic; margin:0 0 8px; white-space:pre-line; }
+table { border-collapse:collapse; width:100%; font-size:18px; }
+th, td { border-bottom:1px solid var(--grey-light); padding:6px 8px; text-align:right; }
+th { color:var(--purple); text-align:right; }
+.counter { font-size:22px; margin:12px 0 4px; }
+.counter b { color:var(--purple); font-size:30px; }
+.note { min-height:1.6em; font-style:italic; }
+.controls { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 8px; }
+button { font:inherit; font-size:18px; padding:10px 18px; border-radius:10px; border:2px solid var(--purple);
+  background:#fff; color:var(--purple); cursor:pointer; }
+button.primary { background:var(--purple); color:#fff; }
+button:disabled { opacity:.45; cursor:default; }
+button:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+.pos { color:var(--grey); }
+.result { margin-top:10px; font-weight:bold; }
+</style></head>
+<body><nav style="background:#951A80;color:#fff;font:15px/1.4 Arial,sans-serif;padding:10px 18px;display:flex;gap:18px;align-items:center;border-bottom:4px solid #FDC743"><a href="../../steppers.html" style="color:#fff;font-weight:700;text-decoration:none">← All steppers</a><a href="../../index.html" style="color:#fff;text-decoration:none">Home</a><span style="opacity:.85">Algorithms (TAIK12) · Challenges and steppers</span></nav><main>
+<h1>BFS on the delivery road graph</h1>
+<p class="src">ALGORITHM BFS(G) · Levitin 3.5</p>
+<div class="controls" role="group" aria-label="Step controls">
+  <button id="reset">⏮ Start</button>
+  <button id="back">◀ Back</button>
+  <button id="next" class="primary">Next step ▶</button>
+  <button id="play">▶ Play</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+</div>
+<div class="grid">
+  <section class="panel" aria-label="Pseudocode"><p class="cmt" id="cmt"></p><ol class="code" id="code"></ol></section>
+  <section class="panel" aria-label="State">
+    <table><thead><tr id="head"></tr></thead><tbody id="vars"></tbody></table>
+    <p class="counter">adjacency checks: <b id="count">0</b></p>
+    <p class="note" id="note" aria-live="polite"></p>
+    <p class="result" id="result" hidden>order p q s r v t w u x y; 2 tree(s); 22 adjacency checks (2|E| = 22)</p>
+  </section>
+</div>
+<p class="pos">Keys: → or space = next step, ← = back. Every value comes from the same run as the lecture's trace table.</p>
+</main>
+<script>
+const T = {"pseudocode": ["mark each vertex in V with 0", "count \u2190 0", "for each vertex v in V do", "    if v is marked with 0", "        bfs(v)", "bfs(v)", "    count \u2190 count + 1; mark v with count", "    initialize a queue with v", "    while the queue is not empty do", "        for each vertex w in V adjacent to the front vertex do", "            if w is marked with 0", "                count \u2190 count + 1; mark w with count", "                add w to the queue", "        remove the front vertex from the queue"], "columns": ["front", "queue", "added", "event"], "comments": ["//Implements a breadth-first search traversal of a given graph", "//Input: Graph G = \u27e8V, E\u27e9", "//Output: Graph G with its vertices marked with consecutive integers", "//        in the order they are visited by the BFS traversal"], "steps": [{"line": 1, "state": {"front": "\u2013", "queue": "", "added": "", "event": ""}, "counter": 0, "note": "every vertex marked 0"}, {"line": 8, "state": {"front": "\u2013", "queue": "p", "added": "p", "event": "new tree at p"}, "counter": 0, "note": "p is unvisited: mark it 1, queue = p"}, {"line": 13, "state": {"front": "p", "queue": "p q", "added": "q", "event": "tree edge p\u2013q"}, "counter": 1, "note": "q adjacent to p, unvisited: mark 2, add to queue"}, {"line": 13, "state": {"front": "p", "queue": "p q s", "added": "s", "event": "tree edge p\u2013s"}, "counter": 2, "note": "s adjacent to p, unvisited: mark 3, add to queue"}, {"line": 14, "state": {"front": "p", "queue": "q s", "added": "q s", "event": "remove p"}, "counter": 2, "note": "remove p (added q, s)"}, {"line": 11, "state": {"front": "q", "queue": "q s", "added": "", "event": ""}, "counter": 3, "note": "p already marked 1"}, {"line": 13, "state": {"front": "q", "queue": "q s r", "added": "r", "event": "tree edge q\u2013r"}, "counter": 4, "note": "r adjacent to q, unvisited: mark 4, add to queue"}, {"line": 13, "state": {"front": "q", "queue": "q s r v", "added": "v", "event": "tree edge q\u2013v"}, "counter": 5, "note": "v adjacent to q, unvisited: mark 5, add to queue"}, {"line": 14, "state": {"front": "q", "queue": "s r v", "added": "r v", "event": "remove q"}, "counter": 5, "note": "remove q (added r, v)"}, {"line": 11, "state": {"front": "s", "queue": "s r v", "added": "", "event": ""}, "counter": 6, "note": "p already marked 1"}, {"line": 13, "state": {"front": "s", "queue": "s r v t", "added": "t", "event": "tree edge s\u2013t"}, "counter": 7, "note": "t adjacent to s, unvisited: mark 6, add to queue"}, {"line": 13, "state": {"front": "s", "queue": "s r v t w", "added": "w", "event": "tree edge s\u2013w"}, "counter": 8, "note": "w adjacent to s, unvisited: mark 7, add to queue"}, {"line": 14, "state": {"front": "s", "queue": "r v t w", "added": "t w", "event": "remove s"}, "counter": 8, "note": "remove s (added t, w)"}, {"line": 11, "state": {"front": "r", "queue": "r v t w", "added": "", "event": ""}, "counter": 9, "note": "q already marked 2"}, {"line": 11, "state": {"front": "r", "queue": "r v t w", "added": "", "event": "cross edge r\u2013v"}, "counter": 10, "note": "v already marked 5: cross edge"}, {"line": 11, "state": {"front": "r", "queue": "r v t w", "added": "", "event": "cross edge r\u2013w"}, "counter": 11, "note": "w already marked 7: cross edge"}, {"line": 14, "state": {"front": "r", "queue": "v t w", "added": "", "event": "remove r"}, "counter": 11, "note": "remove r (added nothing)"}, {"line": 11, "state": {"front": "v", "queue": "v t w", "added": "", "event": ""}, "counter": 12, "note": "q already marked 2"}, {"line": 11, "state": {"front": "v", "queue": "v t w", "added": "", "event": ""}, "counter": 13, "note": "r already marked 4"}, {"line": 14, "state": {"front": "v", "queue": "t w", "added": "", "event": "remove v"}, "counter": 13, "note": "remove v (added nothing)"}, {"line": 11, "state": {"front": "t", "queue": "t w", "added": "", "event": ""}, "counter": 14, "note": "s already marked 3"}, {"line": 13, "state": {"front": "t", "queue": "t w u", "added": "u", "event": "tree edge t\u2013u"}, "counter": 15, "note": "u adjacent to t, unvisited: mark 8, add to queue"}, {"line": 14, "state": {"front": "t", "queue": "w u", "added": "u", "event": "remove t"}, "counter": 15, "note": "remove t (added u)"}, {"line": 11, "state": {"front": "w", "queue": "w u", "added": "", "event": ""}, "counter": 16, "note": "r already marked 4"}, {"line": 11, "state": {"front": "w", "queue": "w u", "added": "", "event": ""}, "counter": 17, "note": "s already marked 3"}, {"line": 11, "state": {"front": "w", "queue": "w u", "added": "", "event": "cross edge w\u2013u"}, "counter": 18, "note": "u already marked 8: cross edge"}, {"line": 14, "state": {"front": "w", "queue": "u", "added": "", "event": "remove w"}, "counter": 18, "note": "remove w (added nothing)"}, {"line": 11, "state": {"front": "u", "queue": "u", "added": "", "event": ""}, "counter": 19, "note": "t already marked 6"}, {"line": 11, "state": {"front": "u", "queue": "u", "added": "", "event": ""}, "counter": 20, "note": "w already marked 7"}, {"line": 14, "state": {"front": "u", "queue": "", "added": "", "event": "remove u"}, "counter": 20, "note": "remove u (added nothing)"}, {"line": 8, "state": {"front": "\u2013", "queue": "x", "added": "x", "event": "new tree at x"}, "counter": 20, "note": "x is unvisited: mark it 9, queue = x"}, {"line": 13, "state": {"front": "x", "queue": "x y", "added": "y", "event": "tree edge x\u2013y"}, "counter": 21, "note": "y adjacent to x, unvisited: mark 10, add to queue"}, {"line": 14, "state": {"front": "x", "queue": "y", "added": "y", "event": "remove x"}, "counter": 21, "note": "remove x (added y)"}, {"line": 11, "state": {"front": "y", "queue": "y", "added": "", "event": ""}, "counter": 22, "note": "x already marked 9"}, {"line": 14, "state": {"front": "y", "queue": "", "added": "", "event": "remove y"}, "counter": 22, "note": "remove y (added nothing)"}]};
+const KW = new Set(["ALGORITHM", "while", "do", "for", "to", "if", "else", "return", "and", "or", "not"]);
+let i = 0, timer = null;
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const code = document.getElementById('code');
+T.pseudocode.forEach((line) => {
+  const li = document.createElement('li');
+  const indent = line.length - line.trimStart().length;
+  li.textContent = '';
+  li.append(' '.repeat(indent));
+  line.trim().split(/(\b\w+\b)/).forEach((tok) => {
+    if (KW.has(tok)) { const b = document.createElement('span'); b.className = 'kw'; b.textContent = tok; li.append(b); }
+    else li.append(tok);
+  });
+  code.append(li);
+});
+document.getElementById('cmt').textContent = (T.comments || []).join('\n');
+document.getElementById('head').innerHTML = '<th>variable</th><th>value</th>';
+function show() {
+  const s = T.steps[i];
+  [...code.children].forEach((li, n) => li.classList.toggle('now', n + 1 === s.line));
+  document.getElementById('vars').innerHTML = T.columns.map((c) =>
+    `<tr><td style="text-align:left">${c}</td><td>${s.state[c] ?? '–'}</td></tr>`).join('');
+  document.getElementById('count').textContent = s.counter;
+  document.getElementById('note').textContent = s.note || '';
+  document.getElementById('pos').textContent = `step ${i} of ${T.steps.length - 1} · line ${s.line}`;
+  document.getElementById('back').disabled = i === 0;
+  document.getElementById('next').disabled = i === T.steps.length - 1;
+  document.getElementById('result').hidden = i !== T.steps.length - 1;
+  if (i === T.steps.length - 1) stop();
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; } document.getElementById('play').textContent = '▶ Play'; }
+document.getElementById('next').onclick = () => { if (i < T.steps.length - 1) { i++; show(); } };
+document.getElementById('back').onclick = () => { stop(); if (i > 0) { i--; show(); } };
+document.getElementById('reset').onclick = () => { stop(); i = 0; show(); };
+const play = document.getElementById('play');
+if (reduce) { play.disabled = true; play.title = 'Play is off because your system asks for reduced motion'; }
+play.onclick = () => {
+  if (timer) { stop(); return; }
+  if (i === T.steps.length - 1) i = 0;
+  play.textContent = '⏸ Pause';
+  timer = setInterval(() => { if (i < T.steps.length - 1) { i++; show(); } else stop(); }, 1100);
+};
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); document.getElementById('next').click(); }
+  if (e.key === 'ArrowLeft') document.getElementById('back').click();
+});
+show();
+</script></body></html>

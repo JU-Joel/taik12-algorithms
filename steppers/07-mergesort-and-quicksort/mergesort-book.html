@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mergesort on 8, 3, 2, 9, 7, 1, 5, 4 (Figure 5.2) · step by step</title>
+<style>
+:root { --ink:#3F3F3F; --purple:#951A80; --purple-light:#F3E8F2; --teal:#2C7E91;
+  --teal-light:#E2EFEE; --hl:#FFF3D1; --grey:#757679; --grey-light:#EAEAEA; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:#fff; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 40px; }
+h1 { font-size:28px; margin:0 0 4px; }
+.src { color:var(--teal); font-weight:bold; margin:0 0 18px; }
+.grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:20px; }
+@media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+.panel { border:3px solid var(--purple-light); border-radius:14px; padding:16px; }
+ol.code { font-family:"Courier New",monospace; font-size:18px; margin:0; padding-left:2.6em; }
+ol.code li { padding:3px 8px; border-radius:6px; white-space:pre; }
+ol.code li.now { background:var(--hl); outline:2px solid #C98B00; }
+.kw { font-weight:bold; }
+.cmt { font-family:"Courier New",monospace; font-size:16px; color:var(--grey); font-style:italic; margin:0 0 8px; white-space:pre-line; }
+table { border-collapse:collapse; width:100%; font-size:18px; }
+th, td { border-bottom:1px solid var(--grey-light); padding:6px 8px; text-align:right; }
+th { color:var(--purple); text-align:right; }
+.counter { font-size:22px; margin:12px 0 4px; }
+.counter b { color:var(--purple); font-size:30px; }
+.note { min-height:1.6em; font-style:italic; }
+.controls { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 8px; }
+button { font:inherit; font-size:18px; padding:10px 18px; border-radius:10px; border:2px solid var(--purple);
+  background:#fff; color:var(--purple); cursor:pointer; }
+button.primary { background:var(--purple); color:#fff; }
+button:disabled { opacity:.45; cursor:default; }
+button:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+.pos { color:var(--grey); }
+.result { margin-top:10px; font-weight:bold; }
+</style></head>
+<body><nav style="background:#951A80;color:#fff;font:15px/1.4 Arial,sans-serif;padding:10px 18px;display:flex;gap:18px;align-items:center;border-bottom:4px solid #FDC743"><a href="../../steppers.html" style="color:#fff;font-weight:700;text-decoration:none">← All steppers</a><a href="../../index.html" style="color:#fff;text-decoration:none">Home</a><span style="opacity:.85">Algorithms (TAIK12) · Challenges and steppers</span></nav><main>
+<h1>Mergesort on 8, 3, 2, 9, 7, 1, 5, 4 (Figure 5.2)</h1>
+<p class="src">ALGORITHM Mergesort(A[0..n − 1]) · Levitin 5.1</p>
+<div class="controls" role="group" aria-label="Step controls">
+  <button id="reset">⏮ Start</button>
+  <button id="back">◀ Back</button>
+  <button id="next" class="primary">Next step ▶</button>
+  <button id="play">▶ Play</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+</div>
+<div class="grid">
+  <section class="panel" aria-label="Pseudocode"><p class="cmt" id="cmt"></p><ol class="code" id="code"></ol></section>
+  <section class="panel" aria-label="State">
+    <table><thead><tr id="head"></tr></thead><tbody id="vars"></tbody></table>
+    <p class="counter">comparisons: <b id="count">0</b></p>
+    <p class="note" id="note" aria-live="polite"></p>
+    <p class="result" id="result" hidden>1 2 3 4 5 7 8 9 after 16 comparisons</p>
+  </section>
+</div>
+<p class="pos">Keys: → or space = next step, ← = back. Every value comes from the same run as the lecture's trace table.</p>
+</main>
+<script>
+const T = {"pseudocode": ["if n > 1", "    copy A[0..\u230an/2\u230b \u2212 1] to B[0..\u230an/2\u230b \u2212 1]", "    copy A[\u230an/2\u230b..n \u2212 1] to C[0..\u2308n/2\u2309 \u2212 1]", "    Mergesort(B[0..\u230an/2\u230b \u2212 1])", "    Mergesort(C[0..\u2308n/2\u2309 \u2212 1])", "    Merge(B, C, A)  //see below"], "columns": ["call", "B", "C", "A"], "comments": ["//Sorts array A[0..n \u2212 1] by recursive mergesort", "//Input: An array A[0..n \u2212 1] of orderable elements", "//Output: Array A[0..n \u2212 1] sorted in nondecreasing order"], "steps": [{"line": 0, "state": {"call": "8 3 2 9 7 1 5 4", "B": "\u2013", "C": "\u2013", "A": "8 3 2 9 7 1 5 4"}, "counter": 0, "note": "sort 8 3 2 9 7 1 5 4"}, {"line": 3, "state": {"call": "8 3 2 9 7 1 5 4", "B": "8 3 2 9", "C": "7 1 5 4", "A": "8 3 2 9 7 1 5 4"}, "counter": 0, "note": "split 8 3 2 9 7 1 5 4 into 8 3 2 9 | 7 1 5 4"}, {"line": 3, "state": {"call": "8 3 2 9", "B": "8 3", "C": "2 9", "A": "8 3 2 9"}, "counter": 0, "note": "split 8 3 2 9 into 8 3 | 2 9"}, {"line": 3, "state": {"call": "8 3", "B": "8", "C": "3", "A": "8 3"}, "counter": 0, "note": "split 8 3 into 8 | 3"}, {"line": 6, "state": {"call": "3 8", "B": "8", "C": "3", "A": "3 8"}, "counter": 1, "note": "merge 8 and 3: 1 comparison"}, {"line": 3, "state": {"call": "2 9", "B": "2", "C": "9", "A": "2 9"}, "counter": 1, "note": "split 2 9 into 2 | 9"}, {"line": 6, "state": {"call": "2 9", "B": "2", "C": "9", "A": "2 9"}, "counter": 2, "note": "merge 2 and 9: 1 comparison"}, {"line": 6, "state": {"call": "2 3 8 9", "B": "3 8", "C": "2 9", "A": "2 3 8 9"}, "counter": 5, "note": "merge 3 8 and 2 9: 3 comparisons"}, {"line": 3, "state": {"call": "7 1 5 4", "B": "7 1", "C": "5 4", "A": "7 1 5 4"}, "counter": 5, "note": "split 7 1 5 4 into 7 1 | 5 4"}, {"line": 3, "state": {"call": "7 1", "B": "7", "C": "1", "A": "7 1"}, "counter": 5, "note": "split 7 1 into 7 | 1"}, {"line": 6, "state": {"call": "1 7", "B": "7", "C": "1", "A": "1 7"}, "counter": 6, "note": "merge 7 and 1: 1 comparison"}, {"line": 3, "state": {"call": "5 4", "B": "5", "C": "4", "A": "5 4"}, "counter": 6, "note": "split 5 4 into 5 | 4"}, {"line": 6, "state": {"call": "4 5", "B": "5", "C": "4", "A": "4 5"}, "counter": 7, "note": "merge 5 and 4: 1 comparison"}, {"line": 6, "state": {"call": "1 4 5 7", "B": "1 7", "C": "4 5", "A": "1 4 5 7"}, "counter": 10, "note": "merge 1 7 and 4 5: 3 comparisons"}, {"line": 6, "state": {"call": "1 2 3 4 5 7 8 9", "B": "2 3 8 9", "C": "1 4 5 7", "A": "1 2 3 4 5 7 8 9"}, "counter": 16, "note": "merge 2 3 8 9 and 1 4 5 7: 6 comparisons"}]};
+const KW = new Set(["ALGORITHM", "while", "do", "for", "to", "if", "else", "return", "and", "or", "not"]);
+let i = 0, timer = null;
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const code = document.getElementById('code');
+T.pseudocode.forEach((line) => {
+  const li = document.createElement('li');
+  const indent = line.length - line.trimStart().length;
+  li.textContent = '';
+  li.append(' '.repeat(indent));
+  line.trim().split(/(\b\w+\b)/).forEach((tok) => {
+    if (KW.has(tok)) { const b = document.createElement('span'); b.className = 'kw'; b.textContent = tok; li.append(b); }
+    else li.append(tok);
+  });
+  code.append(li);
+});
+document.getElementById('cmt').textContent = (T.comments || []).join('\n');
+document.getElementById('head').innerHTML = '<th>variable</th><th>value</th>';
+function show() {
+  const s = T.steps[i];
+  [...code.children].forEach((li, n) => li.classList.toggle('now', n + 1 === s.line));
+  document.getElementById('vars').innerHTML = T.columns.map((c) =>
+    `<tr><td style="text-align:left">${c}</td><td>${s.state[c] ?? '–'}</td></tr>`).join('');
+  document.getElementById('count').textContent = s.counter;
+  document.getElementById('note').textContent = s.note || '';
+  document.getElementById('pos').textContent = `step ${i} of ${T.steps.length - 1} · line ${s.line}`;
+  document.getElementById('back').disabled = i === 0;
+  document.getElementById('next').disabled = i === T.steps.length - 1;
+  document.getElementById('result').hidden = i !== T.steps.length - 1;
+  if (i === T.steps.length - 1) stop();
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; } document.getElementById('play').textContent = '▶ Play'; }
+document.getElementById('next').onclick = () => { if (i < T.steps.length - 1) { i++; show(); } };
+document.getElementById('back').onclick = () => { stop(); if (i > 0) { i--; show(); } };
+document.getElementById('reset').onclick = () => { stop(); i = 0; show(); };
+const play = document.getElementById('play');
+if (reduce) { play.disabled = true; play.title = 'Play is off because your system asks for reduced motion'; }
+play.onclick = () => {
+  if (timer) { stop(); return; }
+  if (i === T.steps.length - 1) i = 0;
+  play.textContent = '⏸ Pause';
+  timer = setInterval(() => { if (i < T.steps.length - 1) { i++; show(); } else stop(); }, 1100);
+};
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); document.getElementById('next').click(); }
+  if (e.key === 'ArrowLeft') document.getElementById('back').click();
+});
+show();
+</script></body></html>

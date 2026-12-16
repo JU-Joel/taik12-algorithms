@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The loading plan with manifest before scan · step by step</title>
+<style>
+:root { --ink:#3F3F3F; --purple:#951A80; --purple-light:#F3E8F2; --teal:#2C7E91;
+  --teal-light:#E2EFEE; --hl:#FFF3D1; --grey:#757679; --grey-light:#EAEAEA; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:#fff; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 40px; }
+h1 { font-size:28px; margin:0 0 4px; }
+.src { color:var(--teal); font-weight:bold; margin:0 0 18px; }
+.grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:20px; }
+@media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+.panel { border:3px solid var(--purple-light); border-radius:14px; padding:16px; }
+ol.code { font-family:"Courier New",monospace; font-size:18px; margin:0; padding-left:2.6em; }
+ol.code li { padding:3px 8px; border-radius:6px; white-space:pre; }
+ol.code li.now { background:var(--hl); outline:2px solid #C98B00; }
+.kw { font-weight:bold; }
+.cmt { font-family:"Courier New",monospace; font-size:16px; color:var(--grey); font-style:italic; margin:0 0 8px; white-space:pre-line; }
+table { border-collapse:collapse; width:100%; font-size:18px; }
+th, td { border-bottom:1px solid var(--grey-light); padding:6px 8px; text-align:right; }
+th { color:var(--purple); text-align:right; }
+.counter { font-size:22px; margin:12px 0 4px; }
+.counter b { color:var(--purple); font-size:30px; }
+.note { min-height:1.6em; font-style:italic; }
+.controls { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 8px; }
+button { font:inherit; font-size:18px; padding:10px 18px; border-radius:10px; border:2px solid var(--purple);
+  background:#fff; color:var(--purple); cursor:pointer; }
+button.primary { background:var(--purple); color:#fff; }
+button:disabled { opacity:.45; cursor:default; }
+button:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+.pos { color:var(--grey); }
+.result { margin-top:10px; font-weight:bold; }
+</style></head>
+<body><nav style="background:#951A80;color:#fff;font:15px/1.4 Arial,sans-serif;padding:10px 18px;display:flex;gap:18px;align-items:center;border-bottom:4px solid #FDC743"><a href="../../steppers.html" style="color:#fff;font-weight:700;text-decoration:none">← All steppers</a><a href="../../index.html" style="color:#fff;text-decoration:none">Home</a><span style="opacity:.85">Algorithms (TAIK12) · Challenges and steppers</span></nav><main>
+<h1>The loading plan with manifest before scan</h1>
+<p class="src">Topological sorting by DFS · Levitin 4.2</p>
+<div class="controls" role="group" aria-label="Step controls">
+  <button id="reset">⏮ Start</button>
+  <button id="back">◀ Back</button>
+  <button id="next" class="primary">Next step ▶</button>
+  <button id="play">▶ Play</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+</div>
+<div class="grid">
+  <section class="panel" aria-label="Pseudocode"><p class="cmt" id="cmt"></p><ol class="code" id="code"></ol></section>
+  <section class="panel" aria-label="State">
+    <table><thead><tr id="head"></tr></thead><tbody id="vars"></tbody></table>
+    <p class="counter">edge checks: <b id="count">0</b></p>
+    <p class="note" id="note" aria-live="polite"></p>
+    <p class="result" id="result" hidden>back edge e → d after 8 edge checks: no topological order</p>
+  </section>
+</div>
+<p class="pos">Keys: → or space = next step, ← = back. Every value comes from the same run as the lecture's trace table.</p>
+</main>
+<script>
+const T = {"pseudocode": ["mark each vertex in V with 0", "for each vertex v in V do", "    if v is marked with 0", "        dfs(v)", "return the popped vertices in reverse order", "dfs(v)", "    mark v with 1  //v is on the stack", "    for each vertex w with an edge from v to w do", "        if w is marked with 0 dfs(w)", "        else if w is marked with 1", "            stop: (v, w) is a back edge, G is not a dag", "    mark v with 2; v is popped (a dead end)"], "columns": ["v", "w", "stack", "event"], "comments": ["//Topological sorting by DFS (the method of Levitin 4.2, written out)", "//Input: A digraph G = \u27e8V, E\u27e9", "//Output: A topological order of V, or a back edge if G has a cycle"], "steps": [{"line": 1, "state": {"v": "\u2013", "w": "\u2013", "stack": "", "event": ""}, "counter": 0, "note": "every vertex marked 0"}, {"line": 3, "state": {"v": "a", "w": "\u2013", "stack": "", "event": "start at a"}, "counter": 0, "note": "a is unvisited: start DFS at a"}, {"line": 7, "state": {"v": "a", "w": "\u2013", "stack": "a", "event": "push a"}, "counter": 0, "note": "push a"}, {"line": 9, "state": {"v": "a", "w": "b", "stack": "a", "event": "tree a\u2192b"}, "counter": 1, "note": "a \u2192 b: b unvisited, go deeper"}, {"line": 7, "state": {"v": "b", "w": "\u2013", "stack": "a b", "event": "push b"}, "counter": 1, "note": "push b"}, {"line": 9, "state": {"v": "b", "w": "f", "stack": "a b", "event": "tree b\u2192f"}, "counter": 2, "note": "b \u2192 f: f unvisited, go deeper"}, {"line": 7, "state": {"v": "f", "w": "\u2013", "stack": "a b f", "event": "push f"}, "counter": 2, "note": "push f"}, {"line": 9, "state": {"v": "f", "w": "c", "stack": "a b f", "event": "tree f\u2192c"}, "counter": 3, "note": "f \u2192 c: c unvisited, go deeper"}, {"line": 7, "state": {"v": "c", "w": "\u2013", "stack": "a b f c", "event": "push c"}, "counter": 3, "note": "push c"}, {"line": 12, "state": {"v": "c", "w": "\u2013", "stack": "a b f", "event": "pop c (1)"}, "counter": 3, "note": "c is a dead end: pop c (1)"}, {"line": 8, "state": {"v": "f", "w": "\u2013", "stack": "a b f", "event": ""}, "counter": 3, "note": "back at f"}, {"line": 12, "state": {"v": "f", "w": "\u2013", "stack": "a b", "event": "pop f (2)"}, "counter": 3, "note": "f is a dead end: pop f (2)"}, {"line": 8, "state": {"v": "b", "w": "\u2013", "stack": "a b", "event": ""}, "counter": 3, "note": "back at b"}, {"line": 12, "state": {"v": "b", "w": "\u2013", "stack": "a", "event": "pop b (3)"}, "counter": 3, "note": "b is a dead end: pop b (3)"}, {"line": 8, "state": {"v": "a", "w": "\u2013", "stack": "a", "event": ""}, "counter": 3, "note": "back at a"}, {"line": 10, "state": {"v": "a", "w": "f", "stack": "a", "event": "forward a\u2192f"}, "counter": 4, "note": "a \u2192 f: f already popped (forward edge)"}, {"line": 12, "state": {"v": "a", "w": "\u2013", "stack": "", "event": "pop a (4)"}, "counter": 4, "note": "a is a dead end: pop a (4)"}, {"line": 3, "state": {"v": "d", "w": "\u2013", "stack": "", "event": "start at d"}, "counter": 4, "note": "d is unvisited: start DFS at d"}, {"line": 7, "state": {"v": "d", "w": "\u2013", "stack": "d", "event": "push d"}, "counter": 4, "note": "push d"}, {"line": 10, "state": {"v": "d", "w": "c", "stack": "d", "event": "cross d\u2192c"}, "counter": 5, "note": "d \u2192 c: c already popped (cross edge)"}, {"line": 9, "state": {"v": "d", "w": "e", "stack": "d", "event": "tree d\u2192e"}, "counter": 6, "note": "d \u2192 e: e unvisited, go deeper"}, {"line": 7, "state": {"v": "e", "w": "\u2013", "stack": "d e", "event": "push e"}, "counter": 6, "note": "push e"}, {"line": 10, "state": {"v": "e", "w": "a", "stack": "d e", "event": "cross e\u2192a"}, "counter": 7, "note": "e \u2192 a: a already popped (cross edge)"}, {"line": 11, "state": {"v": "e", "w": "d", "stack": "d e", "event": "back edge e\u2192d"}, "counter": 8, "note": "e \u2192 d: d is still on the stack, a directed cycle"}]};
+const KW = new Set(["ALGORITHM", "while", "do", "for", "to", "if", "else", "return", "and", "or", "not"]);
+let i = 0, timer = null;
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const code = document.getElementById('code');
+T.pseudocode.forEach((line) => {
+  const li = document.createElement('li');
+  const indent = line.length - line.trimStart().length;
+  li.textContent = '';
+  li.append(' '.repeat(indent));
+  line.trim().split(/(\b\w+\b)/).forEach((tok) => {
+    if (KW.has(tok)) { const b = document.createElement('span'); b.className = 'kw'; b.textContent = tok; li.append(b); }
+    else li.append(tok);
+  });
+  code.append(li);
+});
+document.getElementById('cmt').textContent = (T.comments || []).join('\n');
+document.getElementById('head').innerHTML = '<th>variable</th><th>value</th>';
+function show() {
+  const s = T.steps[i];
+  [...code.children].forEach((li, n) => li.classList.toggle('now', n + 1 === s.line));
+  document.getElementById('vars').innerHTML = T.columns.map((c) =>
+    `<tr><td style="text-align:left">${c}</td><td>${s.state[c] ?? '–'}</td></tr>`).join('');
+  document.getElementById('count').textContent = s.counter;
+  document.getElementById('note').textContent = s.note || '';
+  document.getElementById('pos').textContent = `step ${i} of ${T.steps.length - 1} · line ${s.line}`;
+  document.getElementById('back').disabled = i === 0;
+  document.getElementById('next').disabled = i === T.steps.length - 1;
+  document.getElementById('result').hidden = i !== T.steps.length - 1;
+  if (i === T.steps.length - 1) stop();
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; } document.getElementById('play').textContent = '▶ Play'; }
+document.getElementById('next').onclick = () => { if (i < T.steps.length - 1) { i++; show(); } };
+document.getElementById('back').onclick = () => { stop(); if (i > 0) { i--; show(); } };
+document.getElementById('reset').onclick = () => { stop(); i = 0; show(); };
+const play = document.getElementById('play');
+if (reduce) { play.disabled = true; play.title = 'Play is off because your system asks for reduced motion'; }
+play.onclick = () => {
+  if (timer) { stop(); return; }
+  if (i === T.steps.length - 1) i = 0;
+  play.textContent = '⏸ Pause';
+  timer = setInterval(() => { if (i < T.steps.length - 1) { i++; show(); } else stop(); }, 1100);
+};
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); document.getElementById('next').click(); }
+  if (e.key === 'ArrowLeft') document.getElementById('back').click();
+});
+show();
+</script></body></html>
