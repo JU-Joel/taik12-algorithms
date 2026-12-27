@@ -7,19 +7,23 @@
   --teal-light:#E2EFEE; --hl:#FFF3D1; --grey:#757679; --grey-light:#EAEAEA; }
 * { box-sizing:border-box; }
 body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:#fff; }
-main { max-width:1100px; margin:0 auto; padding:24px 16px 40px; }
-h1 { font-size:28px; margin:0 0 4px; }
+main { max-width:1360px; margin:0 auto; padding:24px 16px 40px; }
+h1 { font-size:28px; margin:0 0 4px; overflow-wrap:anywhere; }
 .src { color:var(--teal); font-weight:bold; margin:0 0 18px; }
-.grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:20px; }
-@media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+.grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:20px; }
+@media (max-width:900px) { .grid { grid-template-columns:minmax(0,1fr); } }
 .panel { border:3px solid var(--purple-light); border-radius:14px; padding:16px; }
 ol.code { font-family:"Courier New",monospace; font-size:18px; margin:0; padding-left:2.6em; }
-ol.code li { padding:3px 8px; border-radius:6px; white-space:pre; }
+ol.code li { padding:3px 8px; border-radius:6px; }
+/* a line that is too long for the panel goes on below itself, two characters further in */
+.ln { display:block; white-space:pre-wrap; overflow-wrap:anywhere; text-indent:-2ch; padding-left:calc(var(--in) * 1ch + 2ch); }
+/* on a phone each level moves in less, so that deep lines keep room for their text */
+@media (max-width:500px) { .ln { padding-left:calc(var(--in) * .4ch + 2ch); } }
 ol.code li.now { background:var(--hl); outline:2px solid #C98B00; }
 .kw { font-weight:bold; }
 .cmt { font-family:"Courier New",monospace; font-size:16px; color:var(--grey); font-style:italic; margin:0 0 8px; white-space:pre-line; }
 table { border-collapse:collapse; width:100%; font-size:18px; }
-th, td { border-bottom:1px solid var(--grey-light); padding:6px 8px; text-align:right; }
+th, td { border-bottom:1px solid var(--grey-light); padding:6px 8px; text-align:right; overflow-wrap:anywhere; }
 th { color:var(--purple); text-align:right; }
 .counter { font-size:22px; margin:12px 0 4px; }
 .counter b { color:var(--purple); font-size:30px; }
@@ -63,12 +67,14 @@ const code = document.getElementById('code');
 T.pseudocode.forEach((line) => {
   const li = document.createElement('li');
   const indent = line.length - line.trimStart().length;
-  li.textContent = '';
-  li.append(' '.repeat(indent));
+  const ln = document.createElement('span');
+  ln.className = 'ln';
+  ln.style.setProperty('--in', indent);
   line.trim().split(/(\b\w+\b)/).forEach((tok) => {
-    if (KW.has(tok)) { const b = document.createElement('span'); b.className = 'kw'; b.textContent = tok; li.append(b); }
-    else li.append(tok);
+    if (KW.has(tok)) { const b = document.createElement('span'); b.className = 'kw'; b.textContent = tok; ln.append(b); }
+    else ln.append(tok);
   });
+  li.append(ln);
   code.append(li);
 });
 document.getElementById('cmt').textContent = (T.comments || []).join('\n');

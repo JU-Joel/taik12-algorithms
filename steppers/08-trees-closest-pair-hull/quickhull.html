@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickhull on the seven drop points · step by step</title>
+<style>
+:root { --ink:#3F3F3F; --purple:#951A80; --purple-light:#F3E8F2; --teal:#2C7E91;
+  --teal-light:#E2EFEE; --hl:#FFF3D1; --grey:#757679; --grey-light:#EAEAEA; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:#fff; }
+main { max-width:1360px; margin:0 auto; padding:24px 16px 40px; }
+h1 { font-size:28px; margin:0 0 4px; overflow-wrap:anywhere; }
+.src { color:var(--teal); font-weight:bold; margin:0 0 18px; }
+.grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:20px; }
+@media (max-width:900px) { .grid { grid-template-columns:minmax(0,1fr); } }
+.panel { border:3px solid var(--purple-light); border-radius:14px; padding:16px; }
+ol.code { font-family:"Courier New",monospace; font-size:18px; margin:0; padding-left:2.6em; }
+ol.code li { padding:3px 8px; border-radius:6px; }
+/* a line that is too long for the panel goes on below itself, two characters further in */
+.ln { display:block; white-space:pre-wrap; overflow-wrap:anywhere; text-indent:-2ch; padding-left:calc(var(--in) * 1ch + 2ch); }
+/* on a phone each level moves in less, so that deep lines keep room for their text */
+@media (max-width:500px) { .ln { padding-left:calc(var(--in) * .4ch + 2ch); } }
+ol.code li.now { background:var(--hl); outline:2px solid #C98B00; }
+.kw { font-weight:bold; }
+.cmt { font-family:"Courier New",monospace; font-size:16px; color:var(--grey); font-style:italic; margin:0 0 8px; white-space:pre-line; }
+table { border-collapse:collapse; width:100%; font-size:18px; }
+th, td { border-bottom:1px solid var(--grey-light); padding:6px 8px; text-align:right; overflow-wrap:anywhere; }
+th { color:var(--purple); text-align:right; }
+.counter { font-size:22px; margin:12px 0 4px; }
+.counter b { color:var(--purple); font-size:30px; }
+.note { min-height:1.6em; font-style:italic; }
+.controls { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 8px; }
+button { font:inherit; font-size:18px; padding:10px 18px; border-radius:10px; border:2px solid var(--purple);
+  background:#fff; color:var(--purple); cursor:pointer; }
+button.primary { background:var(--purple); color:#fff; }
+button:disabled { opacity:.45; cursor:default; }
+button:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+.pos { color:var(--grey); }
+.result { margin-top:10px; font-weight:bold; }
+</style></head>
+<body><nav style="background:#951A80;color:#fff;font:15px/1.4 Arial,sans-serif;padding:10px 18px;display:flex;gap:18px;align-items:center;border-bottom:4px solid #FDC743"><a href="../../steppers.html" style="color:#fff;font-weight:700;text-decoration:none">← All steppers</a><a href="../../index.html" style="color:#fff;text-decoration:none">Home</a><span style="opacity:.85">Algorithms (TAIK12) · Challenges and steppers</span></nav><main>
+<h1>Quickhull on the seven drop points</h1>
+<p class="src">ALGORITHM Quickhull(P) · the method of Levitin 5.5</p>
+<div class="controls" role="group" aria-label="Step controls">
+  <button id="reset">⏮ Start</button>
+  <button id="back">◀ Back</button>
+  <button id="next" class="primary">Next step ▶</button>
+  <button id="play">▶ Play</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+</div>
+<div class="grid">
+  <section class="panel" aria-label="Pseudocode"><p class="cmt" id="cmt"></p><ol class="code" id="code"></ol></section>
+  <section class="panel" aria-label="State">
+    <table><thead><tr id="head"></tr></thead><tbody id="vars"></tbody></table>
+    <p class="counter">sign tests: <b id="count">0</b></p>
+    <p class="note" id="note" aria-live="polite"></p>
+    <p class="result" id="result" hidden>hull p1 p5 p4 p3 p2 after 17 sign tests (brute force: 105)</p>
+  </section>
+</div>
+<p class="pos">Keys: → or space = next step, ← = back. Every value comes from the same run as the lecture's trace table.</p>
+</main>
+<script>
+const T = {"pseudocode": ["p\u2081 \u2190 P[0];  p\u2099 \u2190 P[n \u2212 1]", "S\u2081 \u2190 the points of P to the left of the line p\u2081p\u2099", "S\u2082 \u2190 the points of P to the right of the line p\u2081p\u2099", "return p\u2081, UpperHull(p\u2081, p\u2099, S\u2081), p\u2099, UpperHull(p\u2099, p\u2081, S\u2082)", "UpperHull(p, q, S)", "    if S = \u2205 return the empty list", "    p_{max} \u2190 the point of S farthest from the line pq", "    S_{p} \u2190 the points of S to the left of the line pp_{max}", "    S_{q} \u2190 the points of S to the left of the line p_{max}q", "    return UpperHull(p, p_{max}, S_{p}), p_{max}, UpperHull(p_{max}, q, S_{q})"], "columns": ["line pq", "S", "p<sub>max</sub>", "S<sub>p</sub>", "S<sub>q</sub>", "corners"], "comments": ["//Finds the convex hull of a set of points (the method of Levitin 5.5, the course\u2019s pseudocode)", "//Input: An array P of n > 1 points sorted in nondecreasing order of x, ties by y", "//Output: The corners of the hull, clockwise from the leftmost point", "//Line 7: in a tie, take the point that makes the largest angle at p"], "steps": [{"line": 1, "state": {"line pq": "\u2013", "S": "\u2013", "p<sub>max</sub>": "\u2013", "S<sub>p</sub>": "\u2013", "S<sub>q</sub>": "\u2013", "corners": "\u2013"}, "counter": 0, "note": "leftmost p1, rightmost p3: both are corners"}, {"line": 3, "state": {"line pq": "p1p3", "S": "\u2013", "p<sub>max</sub>": "\u2013", "S<sub>p</sub>": "\u2013", "S<sub>q</sub>": "\u2013", "corners": "\u2013"}, "counter": 5, "note": "determinants p5: 39, p6: 13, p2: \u221212, p7: 19, p4: 42; S\u2081 = p5 p6 p7 p4, S\u2082 = p2"}, {"line": 4, "state": {"line pq": "\u2013", "S": "\u2013", "p<sub>max</sub>": "\u2013", "S<sub>p</sub>": "\u2013", "S<sub>q</sub>": "\u2013", "corners": "p1"}, "counter": 5, "note": "start with p1, then the upper hull"}, {"line": 7, "state": {"line pq": "p1p3", "S": "p5 p6 p7 p4", "p<sub>max</sub>": "p4", "S<sub>p</sub>": "\u2013", "S<sub>q</sub>": "\u2013", "corners": "p1"}, "counter": 9, "note": "determinants p5: 39, p6: 13, p7: 19, p4: 42; p4 is farthest"}, {"line": 8, "state": {"line pq": "p1p3", "S": "p5 p6 p7 p4", "p<sub>max</sub>": "p4", "S<sub>p</sub>": "p5", "S<sub>q</sub>": "\u2013", "corners": "p1"}, "counter": 12, "note": "to the left of p1p4: p5"}, {"line": 9, "state": {"line pq": "p1p3", "S": "p5 p6 p7 p4", "p<sub>max</sub>": "p4", "S<sub>p</sub>": "p5", "S<sub>q</sub>": "\u2205", "corners": "p1"}, "counter": 15, "note": "to the left of p4p3: \u2205; dropped: p6 p7"}, {"line": 7, "state": {"line pq": "p1p4", "S": "p5", "p<sub>max</sub>": "p5", "S<sub>p</sub>": "\u2013", "S<sub>q</sub>": "\u2013", "corners": "p1"}, "counter": 16, "note": "determinants p5: 24; p5 is farthest"}, {"line": 8, "state": {"line pq": "p1p4", "S": "p5", "p<sub>max</sub>": "p5", "S<sub>p</sub>": "\u2205", "S<sub>q</sub>": "\u2013", "corners": "p1"}, "counter": 16, "note": "to the left of p1p5: \u2205"}, {"line": 9, "state": {"line pq": "p1p4", "S": "p5", "p<sub>max</sub>": "p5", "S<sub>p</sub>": "\u2205", "S<sub>q</sub>": "\u2205", "corners": "p1"}, "counter": 16, "note": "to the left of p5p4: \u2205"}, {"line": 6, "state": {"line pq": "p1p5", "S": "\u2205", "p<sub>max</sub>": "\u2013", "S<sub>p</sub>": "\u2013", "S<sub>q</sub>": "\u2013", "corners": "p1"}, "counter": 16, "note": "no point to the left of p1p5: nothing to add"}, {"line": 10, "state": {"line pq": "p1p4", "S": "p5", "p<sub>max</sub>": "p5", "S<sub>p</sub>": "\u2205", "S<sub>q</sub>": "\u2205", "corners": "p1 p5"}, "counter": 16, "note": "p5 is a corner of the hull"}, {"line": 6, "state": {"line pq": "p5p4", "S": "\u2205", "p<sub>max</sub>": "\u2013", "S<sub>p</sub>": "\u2013", "S<sub>q</sub>": "\u2013", "corners": "p1 p5"}, "counter": 16, "note": "no point to the left of p5p4: nothing to add"}, {"line": 10, "state": {"line pq": "p1p3", "S": "p5 p6 p7 p4", "p<sub>max</sub>": "p4", "S<sub>p</sub>": "p5", "S<sub>q</sub>": "\u2205", "corners": "p1 p5 p4"}, "counter": 16, "note": "p4 is a corner of the hull"}, {"line": 6, "state": {"line pq": "p4p3", "S": "\u2205", "p<sub>max</sub>": "\u2013", "S<sub>p</sub>": "\u2013", "S<sub>q</sub>": "\u2013", "corners": "p1 p5 p4"}, "counter": 16, "note": "no point to the left of p4p3: nothing to add"}, {"line": 4, "state": {"line pq": "\u2013", "S": "\u2013", "p<sub>max</sub>": "\u2013", "S<sub>p</sub>": "\u2013", "S<sub>q</sub>": "\u2013", "corners": "p1 p5 p4 p3"}, "counter": 16, "note": "add p3, then the lower hull: the same walk back to p1"}, {"line": 7, "state": {"line pq": "p3p1", "S": "p2", "p<sub>max</sub>": "p2", "S<sub>p</sub>": "\u2013", "S<sub>q</sub>": "\u2013", "corners": "p1 p5 p4 p3"}, "counter": 17, "note": "determinants p2: 12; p2 is farthest"}, {"line": 8, "state": {"line pq": "p3p1", "S": "p2", "p<sub>max</sub>": "p2", "S<sub>p</sub>": "\u2205", "S<sub>q</sub>": "\u2013", "corners": "p1 p5 p4 p3"}, "counter": 17, "note": "to the left of p3p2: \u2205"}, {"line": 9, "state": {"line pq": "p3p1", "S": "p2", "p<sub>max</sub>": "p2", "S<sub>p</sub>": "\u2205", "S<sub>q</sub>": "\u2205", "corners": "p1 p5 p4 p3"}, "counter": 17, "note": "to the left of p2p1: \u2205"}, {"line": 6, "state": {"line pq": "p3p2", "S": "\u2205", "p<sub>max</sub>": "\u2013", "S<sub>p</sub>": "\u2013", "S<sub>q</sub>": "\u2013", "corners": "p1 p5 p4 p3"}, "counter": 17, "note": "no point to the left of p3p2: nothing to add"}, {"line": 10, "state": {"line pq": "p3p1", "S": "p2", "p<sub>max</sub>": "p2", "S<sub>p</sub>": "\u2205", "S<sub>q</sub>": "\u2205", "corners": "p1 p5 p4 p3 p2"}, "counter": 17, "note": "p2 is a corner of the hull"}, {"line": 6, "state": {"line pq": "p2p1", "S": "\u2205", "p<sub>max</sub>": "\u2013", "S<sub>p</sub>": "\u2013", "S<sub>q</sub>": "\u2013", "corners": "p1 p5 p4 p3 p2"}, "counter": 17, "note": "no point to the left of p2p1: nothing to add"}, {"line": 4, "state": {"line pq": "\u2013", "S": "\u2013", "p<sub>max</sub>": "\u2013", "S<sub>p</sub>": "\u2013", "S<sub>q</sub>": "\u2013", "corners": "p1 p5 p4 p3 p2"}, "counter": 17, "note": "all corners found"}]};
+const KW = new Set(["ALGORITHM", "while", "do", "for", "to", "if", "else", "return", "and", "or", "not"]);
+let i = 0, timer = null;
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const code = document.getElementById('code');
+T.pseudocode.forEach((line) => {
+  const li = document.createElement('li');
+  const indent = line.length - line.trimStart().length;
+  const ln = document.createElement('span');
+  ln.className = 'ln';
+  ln.style.setProperty('--in', indent);
+  line.trim().split(/_\{([^{}]*)\}/).forEach((part, n) => {
+    if (n % 2) { const b = document.createElement('sub'); b.textContent = part; ln.append(b); return; }
+    part.split(/(\b\w+\b)/).forEach((tok) => {
+      if (KW.has(tok)) { const b = document.createElement('span'); b.className = 'kw'; b.textContent = tok; ln.append(b); }
+      else ln.append(tok);
+    });
+  });
+  li.append(ln);
+  code.append(li);
+});
+document.getElementById('cmt').textContent = (T.comments || []).join('\n');
+document.getElementById('head').innerHTML = '<th>variable</th><th>value</th>';
+function show() {
+  const s = T.steps[i];
+  [...code.children].forEach((li, n) => li.classList.toggle('now', n + 1 === s.line));
+  document.getElementById('vars').innerHTML = T.columns.map((c) =>
+    `<tr><td style="text-align:left">${c}</td><td>${s.state[c] ?? '–'}</td></tr>`).join('');
+  document.getElementById('count').textContent = s.counter;
+  document.getElementById('note').innerHTML = s.note || '';
+  document.getElementById('pos').textContent = `step ${i} of ${T.steps.length - 1} · line ${s.line}`;
+  document.getElementById('back').disabled = i === 0;
+  document.getElementById('next').disabled = i === T.steps.length - 1;
+  document.getElementById('result').hidden = i !== T.steps.length - 1;
+  if (i === T.steps.length - 1) stop();
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; } document.getElementById('play').textContent = '▶ Play'; }
+document.getElementById('next').onclick = () => { if (i < T.steps.length - 1) { i++; show(); } };
+document.getElementById('back').onclick = () => { stop(); if (i > 0) { i--; show(); } };
+document.getElementById('reset').onclick = () => { stop(); i = 0; show(); };
+const play = document.getElementById('play');
+if (reduce) { play.disabled = true; play.title = 'Play is off because your system asks for reduced motion'; }
+play.onclick = () => {
+  if (timer) { stop(); return; }
+  if (i === T.steps.length - 1) i = 0;
+  play.textContent = '⏸ Pause';
+  timer = setInterval(() => { if (i < T.steps.length - 1) { i++; show(); } else stop(); }, 1100);
+};
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); document.getElementById('next').click(); }
+  if (e.key === 'ArrowLeft') document.getElementById('back').click();
+});
+show();
+</script></body></html>

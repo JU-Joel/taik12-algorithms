@@ -119,6 +119,13 @@
     "text": "Lecture 7: Mergesort and quicksort\n\nHoarePartition, the first call of Figure 5.3\nHoarePartition on the deadlines 8 10 7 10 8 9 7 8\nLomutoPartition on the deadlines 8 10 7 10 8 9 7 8\nMerge, the last call of Figure 5.2: B = 2 3 8 9, C = 1 4 5 7\nMergesort on 8, 3, 2, 9, 7, 1, 5, 4 (Figure 5.2)\nMergesort on tonight’s orders, by deadline\nQuicksort on 5, 3, 1, 9, 8, 2, 4, 7 (Figure 5.3)\nQuicksort on tonight’s orders, by deadline\nQuicksort on reverse ordered input 8, …, 1\nQuicksort on sorted input 1, …, 8"
   },
   {
+    "objectID": "steppers.html#lecture-8-trees-closest-pair-hull",
+    "href": "steppers.html#lecture-8-trees-closest-pair-hull",
+    "title": "Step through the algorithms",
+    "section": "Lecture 8: Trees closest pair hull",
+    "text": "Lecture 8: Trees closest pair hull\n\nEfficientClosestPair on the seven drop points\nHeight of the parcel sorter (Figure 5.6)\nInorder of the parcel sorter (Figure 5.6)\nPostorder of the parcel sorter (Figure 5.6)\nPreorder of the parcel sorter (Figure 5.6)\nQuickhull on the seven drop points"
+  },
+  {
     "objectID": "kattis.html",
     "href": "kattis.html",
     "title": "Kattis practice",
@@ -312,7 +319,7 @@
     "href": "index.html#the-plan",
     "title": "See it run. Count it. Beat it.",
     "section": "The plan",
-    "text": "The plan\n\n\n\nSession\nWeek\nLectures\nChallenge\n\n\n\n\nE1\n3\n1-3\nMake Euclid work hardest\n\n\nE2\n4\n4-5\nThe slowest search\n\n\nE3\n5\n6-8\nThe tallest and the bushiest tree\n\n\nE4\n7\n9-11\nJam the hash table\n\n\nE5\n8\n12-13\nCoins that fool greedy\n\n\nE6\n9\n14-15\nFool the nearest neighbour\n\n\nL5-E6\n3-9\n5-15\nThe delivery route (runs all course)\n\n\n\nUpdated 2026-12-25."
+    "text": "The plan\n\n\n\nSession\nWeek\nLectures\nChallenge\n\n\n\n\nE1\n3\n1-3\nMake Euclid work hardest\n\n\nE2\n4\n4-5\nThe slowest search\n\n\nE3\n5\n6-8\nThe tallest and the bushiest tree\n\n\nE4\n7\n9-11\nJam the hash table\n\n\nE5\n8\n12-13\nCoins that fool greedy\n\n\nE6\n9\n14-15\nFool the nearest neighbour\n\n\nL5-E6\n3-9\n5-15\nThe delivery route (runs all course)\n\n\n\nUpdated 2026-12-27."
   },
   {
     "objectID": "session-e5.html",
