@@ -126,6 +126,13 @@
     "text": "Lecture 8: Trees closest pair hull\n\nEfficientClosestPair on the seven drop points\nHeight of the parcel sorter (Figure 5.6)\nInorder of the parcel sorter (Figure 5.6)\nPostorder of the parcel sorter (Figure 5.6)\nPreorder of the parcel sorter (Figure 5.6)\nQuickhull on the seven drop points"
   },
   {
+    "objectID": "steppers.html#lecture-9-transform-and-conquer",
+    "href": "steppers.html#lecture-9-transform-and-conquer",
+    "title": "Step through the algorithms",
+    "section": "Lecture 9: Transform and conquer",
+    "text": "Lecture 9: Transform and conquer\n\nAn AVL tree for 5, 6, 8, 3, 2, 4, 7 (Figure 6.6)\nAn AVL tree for seven tracking ids in increasing order\nHeapBottomUp on 2, 9, 7, 6, 5, 8\nHeapsort on 2, 9, 7, 6, 5, 8\nHorner’s rule: p(x) = 2x⁴ − x³ + 3x² + x − 5 at x = 3\na¹³ from the bits of 13, here with a = 3\nPresortMode on 5, 1, 5, 7, 6, 5, 7\nPresortElementUniqueness on five different ids"
+  },
+  {
     "objectID": "kattis.html",
     "href": "kattis.html",
     "title": "Kattis practice",
