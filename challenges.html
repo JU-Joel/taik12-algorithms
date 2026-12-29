@@ -33,6 +33,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./images/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -42,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-86683cb90e6a9fada219b5010721a021.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0407f2c0ba69c40565540f8544a52060.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -218,7 +219,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="e1-make-euclid-work-hardest-two-parts">E1 · Make Euclid work hardest (two parts)</h2>
 <p>Euclid’s algorithm (Levitin 1.1) computes gcd(m, n) by repeating <code>r ← m mod n; m ← n; n ← r</code> while n ≠ 0. Which pair of numbers makes it divide most often?</p>
 <p><strong>Part 1 (small numbers).</strong> Find the pair with 1 ≤ n ≤ m ≤ 100 that needs the most divisions. There are only 5050 pairs: a short program that tries them all, counting divisions as in Lecture 1, finds the answer in a blink. <strong>Submit</strong> <code>m n</code> in the part 1 form below.</p>
-<p><strong>Part 2 (huge numbers).</strong> The same question with 1 ≤ n ≤ m ≤ 1 000 000 000. Now there are about 5 · 10¹⁷ pairs; trying them all would take longer than anyone has. You already know where to look: Lectures 1 and 2 measured that consecutive Fibonacci numbers make Euclid work hardest. The challenge is to apply that exactly. Which consecutive pair is the largest that still fits under the bound, and how many divisions does it take? Check your part 1 answer first: is it a consecutive Fibonacci pair, and what are all the quotients along the way? (Lecture 1’s break pair (832040, 514229) is valid here, but far from the best.) <strong>Submit</strong> <code>m n</code> in the part 2 form.</p>
+<p><strong>Part 2 (huge numbers).</strong> The same question with 1 ≤ n ≤ m ≤ 1&nbsp;000&nbsp;000&nbsp;000. Now there are about 5&nbsp;·&nbsp;10¹⁷ pairs; trying them all would take longer than anyone has. You already know where to look: Lectures 1 and 2 measured that consecutive Fibonacci numbers make Euclid work hardest. The challenge is to apply that exactly. Which consecutive pair is the largest that still fits under the bound, and how many divisions does it take? Check your part 1 answer first: is it a consecutive Fibonacci pair, and what are all the quotients along the way? (Lecture 1’s break pair (832040, 514229) is valid here, but far from the best.) <strong>Submit</strong> <code>m n</code> in the part 2 form.</p>
 <p><strong>Score:</strong> the number of <code>mod</code> operations Euclid performs. Higher is better. Each part has its own leaderboard.</p>
 <p>This is the course in miniature: part 1 is solved by computing, part 2 by applying a pattern exactly where computing is hopeless. Lecture 3 proves that no pair below the bound beats the best Fibonacci pair.</p>
 </section>
@@ -249,9 +250,9 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="the-delivery-route-challenge-lecture-5-to-the-last-exercise-session" class="level2">
 <h2 class="anchored" data-anchor-id="the-delivery-route-challenge-lecture-5-to-the-last-exercise-session">The delivery-route challenge (Lecture 5 to the last exercise session)</h2>
-<p>The parcel service has a depot and 200 drops in a synthetic area of about 20 × 14 km. The coordinates are in the file <a href="data/routing-instance.txt"><code>routing-instance.txt</code></a>: one line per point, <code>id x y</code>, where id 0 is the depot. Distances are straight lines (Euclidean).</p>
+<p>The parcel service has a depot and 200 drops in a synthetic area of about 20 × 14&nbsp;km. The coordinates are in the file <a href="data/routing-instance.txt"><code>routing-instance.txt</code></a>: one line per point, <code>id x y</code>, where id 0 is the depot. Distances are straight lines (Euclidean).</p>
 <p><strong>Submit:</strong> the order in which to visit the drops: the numbers 1 to 200, each exactly once. The route starts and ends at the depot. <strong>Score:</strong> the total route length in km. Lower is better.</p>
-<p>Two reference numbers are published with the instance: a <strong>lower bound</strong> (no route can be shorter than the minimum spanning tree of the points, a fact you will meet in Lectures 12 and 15) and the length of the <strong>nearest-neighbour</strong> route. The leaderboard also shows each route’s gap to the lower bound. Anything goes: exhaustive search on pieces, greedy ideas, local improvements, your own heuristics. In the last exercise session, volunteers can show how they built their route.</p>
+<p>Two numbers to compare with: the <strong>lower bound</strong> is 123.531&nbsp;km (no route can be shorter than the minimum spanning tree of the points, a fact you will meet in Lectures 12 and 15), and the <strong>nearest-neighbour</strong> route from the depot is 178.447&nbsp;km. The leaderboard also shows how far above the lower bound each route is. Anything goes: exhaustive search on pieces, greedy ideas, local improvements, your own heuristics. In the last exercise session, volunteers can show how they built their route.</p>
 </section>
 <section id="practice-problems-on-kattis" class="level2">
 <h2 class="anchored" data-anchor-id="practice-problems-on-kattis">Practice problems on Kattis</h2>

@@ -33,6 +33,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./images/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -42,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-86683cb90e6a9fada219b5010721a021.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0407f2c0ba69c40565540f8544a52060.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -180,7 +181,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Delivery route</h1>
-<p class="subtitle lead">The delivery route (runs all course) · Lectures 5-15</p>
+<p class="subtitle lead">Open from Lecture 5 to the last exercise session · Lectures 5-15</p>
 </div>
 
 
@@ -203,13 +204,13 @@ ul.task-list li input[type="checkbox"] {
 <p>Everything here is optional and ungraded. Fifteen minutes or five hours both count; your results show on the leaderboards under your nickname.</p>
 <section id="main-challenge" class="level3">
 <h3 class="anchored" data-anchor-id="main-challenge">Main challenge</h3>
-<p>The parcel service has a depot and 200 drops in a synthetic area of about 20 × 14 km. The coordinates are in the file <a href="data/routing-instance.txt"><code>routing-instance.txt</code></a>: one line per point, <code>id x y</code>, where id 0 is the depot. Distances are straight lines (Euclidean).</p>
+<p>The parcel service has a depot and 200 drops in a synthetic area of about 20 × 14&nbsp;km. The coordinates are in the file <a href="data/routing-instance.txt"><code>routing-instance.txt</code></a>: one line per point, <code>id x y</code>, where id 0 is the depot. Distances are straight lines (Euclidean).</p>
 <p><strong>Submit:</strong> the order in which to visit the drops: the numbers 1 to 200, each exactly once. The route starts and ends at the depot. <strong>Score:</strong> the total route length in km. Lower is better.</p>
-<p>Two reference numbers are published with the instance: a <strong>lower bound</strong> (no route can be shorter than the minimum spanning tree of the points, a fact you will meet in Lectures 12 and 15) and the length of the <strong>nearest-neighbour</strong> route. The leaderboard also shows each route’s gap to the lower bound. Anything goes: exhaustive search on pieces, greedy ideas, local improvements, your own heuristics. In the last exercise session, volunteers can show how they built their route.</p>
+<p>Two numbers to compare with: the <strong>lower bound</strong> is 123.531&nbsp;km (no route can be shorter than the minimum spanning tree of the points, a fact you will meet in Lectures 12 and 15), and the <strong>nearest-neighbour</strong> route from the depot is 178.447&nbsp;km. The leaderboard also shows how far above the lower bound each route is. Anything goes: exhaustive search on pieces, greedy ideas, local improvements, your own heuristics. In the last exercise session, volunteers can show how they built their route.</p>
 <section id="hand-in-the-delivery-route" class="level4">
 <h4 class="anchored" data-anchor-id="hand-in-the-delivery-route">Hand in: The delivery route</h4>
 <div class="ch-submit-slot" data-activity="routing" data-kind="challenge"></div>
-<div class="ch-boards" data-activity="routing"></div>
+<div class="ch-boards" data-activity="routing" data-bound="123.531"></div>
 
 
 </section>

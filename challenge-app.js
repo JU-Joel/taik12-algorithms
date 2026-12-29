@@ -42,7 +42,7 @@
   function identityFields() {
     const nick = el("input", { type: "text", placeholder: "nickname", "aria-label": "Nickname", maxlength: "20",
       autocomplete: "off", value: player.nickname || "" });
-    const key = el("input", { type: "text", placeholder: "personal key (empty on your first hand-in)",
+    const key = el("input", { type: "text", placeholder: "personal key (empty first time)",
       "aria-label": "Personal key", autocomplete: "off", value: player.key || "" });
     const box = el("div", { class: "ch-id" }, nick, key);
     return { box, read: () => ({ nickname: nick.value.trim(), key: key.value.trim() }),
@@ -164,8 +164,11 @@
       for (const [id, info] of Object.entries(titles)) {
         if (only && only !== "season" && only !== id) continue;
         if (only === "season") continue;
-        const rows = (data.challenges[id] || []).map((r) => [r.rank, r.nickname, info.unit === "km" ? r.score.toFixed(3) : r.score]);
-        parts.push(el("h3", { text: `${info.session} · ${info.title}` }), table(["Rank", "Nickname", `Score (${info.unit})`], rows));
+        const km = info.unit === "km", bound = km && Number(node.dataset.bound);
+        const rows = (data.challenges[id] || []).map((r) => [r.rank, r.nickname, km ? r.score.toFixed(3) : r.score]
+          .concat(bound ? [`${((r.score / bound - 1) * 100).toFixed(1)} %`] : []));
+        parts.push(el("h3", { text: `${info.session === "ROUTE" ? "Lectures 5 to 15" : info.session} · ${info.title}` }),
+          table(["Rank", "Nickname", `Score (${info.unit})`].concat(bound ? ["Above the lower bound"] : []), rows));
       }
       if (!only) {
         for (const [id, rows] of Object.entries(data.sprints)) {

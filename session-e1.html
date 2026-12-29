@@ -33,6 +33,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./images/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -42,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-86683cb90e6a9fada219b5010721a021.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0407f2c0ba69c40565540f8544a52060.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -167,7 +168,7 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#in-the-room-your-two-hours" id="toc-in-the-room-your-two-hours" class="nav-link active" data-scroll-target="#in-the-room-your-two-hours">In the room: your two hours</a>
+  <li><a href="#in-the-room" id="toc-in-the-room" class="nav-link active" data-scroll-target="#in-the-room">In the room</a>
   <ul class="collapse">
   <li><a href="#the-sprint-trace-race" id="toc-the-sprint-trace-race" class="nav-link" data-scroll-target="#the-sprint-trace-race">The sprint: Trace race</a></li>
   </ul></li>
@@ -207,10 +208,10 @@ ul.task-list li input[type="checkbox"] {
 <div class="ju-note">
 <p><strong>This week’s focus.</strong> Count before you code: trace an algorithm, count its basic operations exactly, and say how the count grows.</p>
 </div>
-<section id="in-the-room-your-two-hours" class="level2">
-<h2 class="anchored" data-anchor-id="in-the-room-your-two-hours">In the room: your two hours</h2>
-<ol class="ju-steps"><li><span class="ju-time">0:00</span><div><strong>Reveal.</strong> Last week's leaderboard on the screen. Someone explains how they found a top answer: maybe you. <em class="ju-why">You learn the idea behind the best answers.</em></div></li><li><span class="ju-time">0:10</span><div><strong>Worked example.</strong> The teacher solves one exam-style task on the board, thinking aloud, wrong turns included. Copy the method, not just the answer. <em class="ju-why">It is the model for the sheet.</em></div></li><li><span class="ju-time">0:30</span><div><strong>Exercise sheet in pairs: your main job.</strong> Trace, count and prove with a partner; check traces in the steppers. Stuck for five minutes? Wave. <em class="ju-why">This is what the exam asks.</em></div></li><li><span class="ju-time">1:20</span><div><strong>Fix-ups.</strong> The two or three mistakes the teacher saw most, fixed on the board for everyone. <em class="ju-why">Nobody makes them again.</em></div></li><li><span class="ju-time">1:25</span><div><strong>Sprint: Trace race.</strong> Your table is a team. Pencil and paper; one answer form per team (below); the live board is on the projector. <em class="ju-why">Fast, by hand, together.</em></div></li><li><span class="ju-time">1:45</span><div><strong>Kick-off.</strong> This week's main challenge: first ideas in the room, then it is yours for the week. <em class="ju-why">A head start for the week.</em></div></li></ol>
-<p>Bring: pencil, paper, and one laptop or phone per table for the forms.</p>
+<section id="in-the-room" class="level2">
+<h2 class="anchored" data-anchor-id="in-the-room">In the room</h2>
+<ol class="ju-steps"><li><span class="ju-step">1</span><div><strong>Worked example.</strong> The teacher solves one exam-style task on the board, thinking aloud, wrong turns included. Copy the method, not just the answer. <em class="ju-why">It is the model for the sheet.</em></div></li><li><span class="ju-step">2</span><div><strong>Exercise sheet in pairs: your main job.</strong> Trace, count and prove with a partner; check traces in the steppers. Stuck for five minutes? Wave. <em class="ju-why">This is what the exam asks.</em></div></li><li><span class="ju-step">3</span><div><strong>Fix-ups.</strong> The two or three mistakes the teacher saw most, fixed on the board for everyone. <em class="ju-why">Nobody makes them again.</em></div></li><li><span class="ju-step">4</span><div><strong>Sprint: Trace race.</strong> Your table is a team. Pencil and paper; one answer form per team (below); the live board is on the projector. <em class="ju-why">Fast, by hand, together.</em></div></li><li><span class="ju-step">5</span><div><strong>Kick-off.</strong> This week's main challenge: first ideas in the room, then it is yours for the week. <em class="ju-why">A head start for the week.</em></div></li></ol>
+<p>Bring: pencil, paper, and one laptop or phone per table.</p>
 <section id="the-sprint-trace-race" class="level3">
 <h3 class="anchored" data-anchor-id="the-sprint-trace-race">The sprint: Trace race</h3>
 <p>Work as a table team. Four short questions; every correct part is a point and the clock breaks ties. Paper and pencil only: the point is that you can do it by hand.</p>
@@ -224,7 +225,7 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="main-challenge">Main challenge</h3>
 <p>Euclid’s algorithm (Levitin 1.1) computes gcd(m, n) by repeating <code>r ← m mod n; m ← n; n ← r</code> while n ≠ 0. Which pair of numbers makes it divide most often?</p>
 <p><strong>Part 1 (small numbers).</strong> Find the pair with 1 ≤ n ≤ m ≤ 100 that needs the most divisions. There are only 5050 pairs: a short program that tries them all, counting divisions as in Lecture 1, finds the answer in a blink. <strong>Submit</strong> <code>m n</code> in the part 1 form below.</p>
-<p><strong>Part 2 (huge numbers).</strong> The same question with 1 ≤ n ≤ m ≤ 1 000 000 000. Now there are about 5 · 10¹⁷ pairs; trying them all would take longer than anyone has. You already know where to look: Lectures 1 and 2 measured that consecutive Fibonacci numbers make Euclid work hardest. The challenge is to apply that exactly. Which consecutive pair is the largest that still fits under the bound, and how many divisions does it take? Check your part 1 answer first: is it a consecutive Fibonacci pair, and what are all the quotients along the way? (Lecture 1’s break pair (832040, 514229) is valid here, but far from the best.) <strong>Submit</strong> <code>m n</code> in the part 2 form.</p>
+<p><strong>Part 2 (huge numbers).</strong> The same question with 1 ≤ n ≤ m ≤ 1&nbsp;000&nbsp;000&nbsp;000. Now there are about 5&nbsp;·&nbsp;10¹⁷ pairs; trying them all would take longer than anyone has. You already know where to look: Lectures 1 and 2 measured that consecutive Fibonacci numbers make Euclid work hardest. The challenge is to apply that exactly. Which consecutive pair is the largest that still fits under the bound, and how many divisions does it take? Check your part 1 answer first: is it a consecutive Fibonacci pair, and what are all the quotients along the way? (Lecture 1’s break pair (832040, 514229) is valid here, but far from the best.) <strong>Submit</strong> <code>m n</code> in the part 2 form.</p>
 <p><strong>Score:</strong> the number of <code>mod</code> operations Euclid performs. Higher is better. Each part has its own leaderboard.</p>
 <p>This is the course in miniature: part 1 is solved by computing, part 2 by applying a pattern exactly where computing is hopeless. Lecture 3 proves that no pair below the bound beats the best Fibonacci pair.</p>
 <section id="hand-in-make-euclid-work-hardest-part-1-up-to-100" class="level4">
@@ -273,13 +274,17 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="how-big-is-a-billion" class="level4">
 <h4 class="anchored" data-anchor-id="how-big-is-a-billion">How big is a billion?</h4>
-<p>How many bits does the number 1 000 000 000 have?</p>
+<p>How many bits does the number 1&nbsp;000&nbsp;000&nbsp;000 have?</p>
 <p><em>Source: Lecture 2, input size of a number.</em></p>
 <div class="ch-submit-slot" data-activity="e1-bits" data-kind="badge"></div>
 </section>
 <section id="count-the-inner-loop" class="level4">
 <h4 class="anchored" data-anchor-id="count-the-inner-loop">Count the inner loop</h4>
-<p>for i ← 1 to n do / for j ← 1 to i do / count ← count + 1. What is count after the loops for n = 1000?</p>
+<pre><code>count ← 0
+for i ← 1 to n do
+    for j ← 1 to i do
+        count ← count + 1</code></pre>
+<p>What is count after the loops for n = 1000?</p>
 <p><em>Source: 2026 exercise sheet 1, task 6.</em></p>
 <div class="ch-submit-slot" data-activity="e1-nested" data-kind="badge"></div>
 </section>
@@ -303,7 +308,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="read-the-experiment" class="level4">
 <h4 class="anchored" data-anchor-id="read-the-experiment">Read the experiment</h4>
-<p>Your median times are 5 ms, 20 ms and 80 ms for n = 1000, 2000 and 4000. If T(n) ≈ c · n^b, what is b?</p>
+<p>Your median times are 5&nbsp;ms, 20&nbsp;ms and 80&nbsp;ms for n = 1000, 2000 and 4000. If T(n) ≈ c · n<sup>b</sup>, what is b?</p>
 <p><em>Source: Lecture 3, Levitin 2.6.</em></p>
 <div class="ch-submit-slot" data-activity="e1-slope" data-kind="badge"></div>
 </section>
@@ -312,14 +317,47 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="kattis">Kattis</h3>
 <p>Write a program and let Kattis judge it. Join the session’s contest so your solves count on the season table (give your Kattis name once on <a href="me.html">My nickname</a>).</p>
 <div class="ch-kattis-link" data-session="E1"></div>
-<ul>
-<li><a href="https://open.kattis.com/problems/cold">cold</a></li>
-<li><a href="https://open.kattis.com/problems/sumkindofproblem">sumkindofproblem</a></li>
-<li><a href="https://open.kattis.com/problems/different">different</a></li>
-<li><a href="https://open.kattis.com/problems/planina">planina</a></li>
-<li><a href="https://open.kattis.com/problems/pot">pot</a></li>
-<li><a href="https://open.kattis.com/problems/timeloop">timeloop</a></li>
-</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Problem</th>
+<th>Difficulty</th>
+<th>What it practises</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://open.kattis.com/problems/cold">Cold-puter Science</a></td>
+<td>Easy 1.2</td>
+<td>A first submission: one pass, one counter</td>
+</tr>
+<tr class="even">
+<td><a href="https://open.kattis.com/problems/sumkindofproblem">Sum Kind of Problem</a></td>
+<td>Easy 1.4</td>
+<td>Closed-form sums instead of loops (Section 2.3)</td>
+</tr>
+<tr class="odd">
+<td><a href="https://open.kattis.com/problems/different">A Different Problem</a></td>
+<td>Easy 2.1</td>
+<td>Reading until end of input; 64-bit integers in C</td>
+</tr>
+<tr class="even">
+<td><a href="https://open.kattis.com/problems/timeloop">Stuck In A Time Loop</a></td>
+<td>Easy</td>
+<td>A loop that runs exactly n times: count it</td>
+</tr>
+<tr class="odd">
+<td><a href="https://open.kattis.com/problems/pot">Pot</a></td>
+<td>Easy</td>
+<td>Powers and digits: the input size of a number</td>
+</tr>
+<tr class="even">
+<td><a href="https://open.kattis.com/problems/planina">Planina</a></td>
+<td>Easy</td>
+<td>Find the growth pattern: the count after n steps, as a formula</td>
+</tr>
+</tbody>
+</table>
 
 
 </section>

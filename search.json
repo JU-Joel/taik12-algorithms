@@ -7,18 +7,18 @@
     "text": "← Back"
   },
   {
-    "objectID": "session-e4.html#in-the-room-your-two-hours",
-    "href": "session-e4.html#in-the-room-your-two-hours",
+    "objectID": "session-e4.html#in-the-room",
+    "href": "session-e4.html#in-the-room",
     "title": "E4 · week 7",
-    "section": "In the room: your two hours",
-    "text": "In the room: your two hours\n0:00Reveal. Last week's leaderboard on the screen. Someone explains how they found a top answer: maybe you. You learn the idea behind the best answers.0:10Worked example. The teacher solves one exam-style task on the board, thinking aloud, wrong turns included. Copy the method, not just the answer. It is the model for the sheet.0:30Exercise sheet in pairs: your main job. Trace, count and prove with a partner; check traces in the steppers. Stuck for five minutes? Wave. This is what the exam asks.1:20Fix-ups. The two or three mistakes the teacher saw most, fixed on the board for everyone. Nobody makes them again.1:25Sprint: a team puzzle. Your table is a team. Pencil and paper; one answer form per team (below); the live board is on the projector. Fast, by hand, together.1:45Kick-off. This week's main challenge: first ideas in the room, then it is yours for the week. A head start for the week.\nBring: pencil, paper, and one laptop or phone per table for the forms."
+    "section": "In the room",
+    "text": "In the room\n1Reveal. Last week's leaderboard on the screen. Someone explains how they found a top answer: maybe you. You learn the idea behind the best answers.2Worked example. The teacher solves one exam-style task on the board, thinking aloud, wrong turns included. Copy the method, not just the answer. It is the model for the sheet.3Exercise sheet in pairs: your main job. Trace, count and prove with a partner; check traces in the steppers. Stuck for five minutes? Wave. This is what the exam asks.4Fix-ups. The two or three mistakes the teacher saw most, fixed on the board for everyone. Nobody makes them again.5Team puzzle. Your table is a team: pencil, paper and one answer per table. Fast, by hand, together.6Kick-off. This week's main challenge: first ideas in the room, then it is yours for the week. A head start for the week.\nBring: pencil, paper, and one laptop or phone per table."
   },
   {
     "objectID": "session-e4.html#during-the-week-pick-what-you-like",
     "href": "session-e4.html#during-the-week-pick-what-you-like",
     "title": "E4 · week 7",
     "section": "During the week: pick what you like",
-    "text": "During the week: pick what you like\nEverything here is optional and ungraded. Fifteen minutes or five hours both count; your results show on the leaderboards under your nickname.\n\nMain challenge\nEach word gets a hash value by Horner’s rule (Levitin 6.5), with a = 1, b = 2, …, z = 26 and base 31, taken mod 101: h(w) = ((…((c₁ · 31 + c₂) · 31 + c₃) …) · 31 + cₖ) mod 101. The words are inserted in your order into an empty table of 101 cells with linear probing (Levitin 7.3): if a cell is taken, try the next one, wrapping around. Every cell inspected counts as one probe.\nSubmit: exactly 50 different words of 1-12 lowercase letters (a-z). Score: the total number of probes for all 50 insertions. Higher is better.\n\nHand in: Jam the hash table\n\n\n\n\n\nKattis\nWrite a program and let Kattis judge it. Join the session’s contest so your solves count on the season table (give your Kattis name once on My nickname).\n\n\nakcija\nknapsack\nwalrusweights\norders"
+    "text": "During the week: pick what you like\nEverything here is optional and ungraded. Fifteen minutes or five hours both count; your results show on the leaderboards under your nickname.\n\nMain challenge\nEach word gets a hash value by Horner’s rule (Levitin 6.5), with a = 1, b = 2, …, z = 26 and base 31, taken mod 101: h(w) = ((…((c₁ · 31 + c₂) · 31 + c₃) …) · 31 + cₖ) mod 101. The words are inserted in your order into an empty table of 101 cells with linear probing (Levitin 7.3): if a cell is taken, try the next one, wrapping around. Every cell inspected counts as one probe.\nSubmit: exactly 50 different words of 1-12 lowercase letters (a-z). Score: the total number of probes for all 50 insertions. Higher is better.\n\nHand in: Jam the hash table\n\n\n\n\n\nKattis\nWrite a program and let Kattis judge it. Join the session’s contest so your solves count on the season table (give your Kattis name once on My nickname).\n\n\n\n\nProblem\nDifficulty\nWhat it practises\n\n\n\n\nAkcija\nEasy 1.4\nPresorting makes the best choice obvious\n\n\nKnapsack\nEasy 2.4\nThe 0/1 knapsack table with recovery of the chosen items\n\n\nWalrus Weights\nEasy 2.4\nSubset sums as a dynamic-programming table\n\n\nRestaurant Orders\nMedium 3.1, stretch\nCounting solutions in a DP table and recovering the unique one"
   },
   {
     "objectID": "session-e1.html",
@@ -28,18 +28,18 @@
     "text": "← Back"
   },
   {
-    "objectID": "session-e1.html#in-the-room-your-two-hours",
-    "href": "session-e1.html#in-the-room-your-two-hours",
+    "objectID": "session-e1.html#in-the-room",
+    "href": "session-e1.html#in-the-room",
     "title": "E1 · week 3",
-    "section": "In the room: your two hours",
-    "text": "In the room: your two hours\n0:00Reveal. Last week's leaderboard on the screen. Someone explains how they found a top answer: maybe you. You learn the idea behind the best answers.0:10Worked example. The teacher solves one exam-style task on the board, thinking aloud, wrong turns included. Copy the method, not just the answer. It is the model for the sheet.0:30Exercise sheet in pairs: your main job. Trace, count and prove with a partner; check traces in the steppers. Stuck for five minutes? Wave. This is what the exam asks.1:20Fix-ups. The two or three mistakes the teacher saw most, fixed on the board for everyone. Nobody makes them again.1:25Sprint: Trace race. Your table is a team. Pencil and paper; one answer form per team (below); the live board is on the projector. Fast, by hand, together.1:45Kick-off. This week's main challenge: first ideas in the room, then it is yours for the week. A head start for the week.\nBring: pencil, paper, and one laptop or phone per table for the forms.\n\nThe sprint: Trace race\nWork as a table team. Four short questions; every correct part is a point and the clock breaks ties. Paper and pencil only: the point is that you can do it by hand."
+    "section": "In the room",
+    "text": "In the room\n1Worked example. The teacher solves one exam-style task on the board, thinking aloud, wrong turns included. Copy the method, not just the answer. It is the model for the sheet.2Exercise sheet in pairs: your main job. Trace, count and prove with a partner; check traces in the steppers. Stuck for five minutes? Wave. This is what the exam asks.3Fix-ups. The two or three mistakes the teacher saw most, fixed on the board for everyone. Nobody makes them again.4Sprint: Trace race. Your table is a team. Pencil and paper; one answer form per team (below); the live board is on the projector. Fast, by hand, together.5Kick-off. This week's main challenge: first ideas in the room, then it is yours for the week. A head start for the week.\nBring: pencil, paper, and one laptop or phone per table.\n\nThe sprint: Trace race\nWork as a table team. Four short questions; every correct part is a point and the clock breaks ties. Paper and pencil only: the point is that you can do it by hand."
   },
   {
     "objectID": "session-e1.html#during-the-week-pick-what-you-like",
     "href": "session-e1.html#during-the-week-pick-what-you-like",
     "title": "E1 · week 3",
     "section": "During the week: pick what you like",
-    "text": "During the week: pick what you like\nEverything here is optional and ungraded. Fifteen minutes or five hours both count; your results show on the leaderboards under your nickname.\n\nMain challenge\nEuclid’s algorithm (Levitin 1.1) computes gcd(m, n) by repeating r ← m mod n; m ← n; n ← r while n ≠ 0. Which pair of numbers makes it divide most often?\nPart 1 (small numbers). Find the pair with 1 ≤ n ≤ m ≤ 100 that needs the most divisions. There are only 5050 pairs: a short program that tries them all, counting divisions as in Lecture 1, finds the answer in a blink. Submit m n in the part 1 form below.\nPart 2 (huge numbers). The same question with 1 ≤ n ≤ m ≤ 1 000 000 000. Now there are about 5 · 10¹⁷ pairs; trying them all would take longer than anyone has. You already know where to look: Lectures 1 and 2 measured that consecutive Fibonacci numbers make Euclid work hardest. The challenge is to apply that exactly. Which consecutive pair is the largest that still fits under the bound, and how many divisions does it take? Check your part 1 answer first: is it a consecutive Fibonacci pair, and what are all the quotients along the way? (Lecture 1’s break pair (832040, 514229) is valid here, but far from the best.) Submit m n in the part 2 form.\nScore: the number of mod operations Euclid performs. Higher is better. Each part has its own leaderboard.\nThis is the course in miniature: part 1 is solved by computing, part 2 by applying a pattern exactly where computing is hopeless. Lecture 3 proves that no pair below the bound beats the best Fibonacci pair.\n\nHand in: Make Euclid work hardest, part 1 (up to 100)\n\n\n\n\nHand in: Make Euclid work hardest, part 2 (up to 10⁹)\n\n\n\n\n\nBadges\nShort puzzles with one exact answer each. Work it out first; you have ten tries per badge.\n\nEuclid by hand\nHow many divisions does Euclid’s algorithm make for gcd(31415, 14142)? Trace it on paper first.\nSource: Levitin, Exercises 1.1, problem 6.\n\n\n\nLocker doors (book puzzle of the week)\n1000 lockers, all closed. On pass i (i = 1, …, 1000) you toggle every i-th locker. How many lockers are open at the end? Find the pattern on 10 lockers by hand before you compute anything.\nSource: Levitin, Exercises 1.1, problem 12.\n\n\n\nGloves in the dark (book puzzle of the week)\n22 gloves: 5 pairs red, 4 pairs yellow, 2 pairs green. How many gloves must you take to be sure of one matching pair in the best case, and in the worst case? Answer with two numbers: best worst.\nSource: Levitin, Exercises 2.1, problem 4a.\n\n\n\nThe average missing sock\nYou wash 5 different pairs of socks and 2 of the 10 socks disappear, every sock equally likely. How many complete pairs do you have on average? Give an exact fraction.\nSource: Levitin, Exercises 2.1, problem 4b.\n\n\n\nSearch on average\nSequential search on n = 199 different keys; the search succeeds with probability 1/4, and a present key is equally likely at every position. How many key comparisons on average? (Exact value.)\nSource: Lecture 2, the average case.\n\n\n\nHow big is a billion?\nHow many bits does the number 1 000 000 000 have?\nSource: Lecture 2, input size of a number.\n\n\n\nCount the inner loop\nfor i ← 1 to n do / for j ← 1 to i do / count ← count + 1. What is count after the loops for n = 1000?\nSource: 2026 exercise sheet 1, task 6.\n\n\n\nUnroll it\nx(n) = x(n − 1) + 7 for n &gt; 1, and x(1) = 3. What is x(100)?\nSource: after the 2026 exercise sheet 1, task 4.\n\n\n\nSeventeen disks\nHow many moves does the Tower of Hanoi need for 17 disks? Solve M(n) = 2M(n − 1) + 1, M(1) = 1 first.\nSource: Lecture 3, Levitin 2.4.\n\n\n\nThe price of recursion\nThe recursive F(n) = F(n − 1) + F(n − 2) with F(0) = 0, F(1) = 1. How many additions does it make to compute F(20)?\nSource: Lecture 3, Levitin 2.5.\n\n\n\nRead the experiment\nYour median times are 5 ms, 20 ms and 80 ms for n = 1000, 2000 and 4000. If T(n) ≈ c · n^b, what is b?\nSource: Lecture 3, Levitin 2.6.\n\n\n\n\nKattis\nWrite a program and let Kattis judge it. Join the session’s contest so your solves count on the season table (give your Kattis name once on My nickname).\n\n\ncold\nsumkindofproblem\ndifferent\nplanina\npot\ntimeloop"
+    "text": "During the week: pick what you like\nEverything here is optional and ungraded. Fifteen minutes or five hours both count; your results show on the leaderboards under your nickname.\n\nMain challenge\nEuclid’s algorithm (Levitin 1.1) computes gcd(m, n) by repeating r ← m mod n; m ← n; n ← r while n ≠ 0. Which pair of numbers makes it divide most often?\nPart 1 (small numbers). Find the pair with 1 ≤ n ≤ m ≤ 100 that needs the most divisions. There are only 5050 pairs: a short program that tries them all, counting divisions as in Lecture 1, finds the answer in a blink. Submit m n in the part 1 form below.\nPart 2 (huge numbers). The same question with 1 ≤ n ≤ m ≤ 1 000 000 000. Now there are about 5 · 10¹⁷ pairs; trying them all would take longer than anyone has. You already know where to look: Lectures 1 and 2 measured that consecutive Fibonacci numbers make Euclid work hardest. The challenge is to apply that exactly. Which consecutive pair is the largest that still fits under the bound, and how many divisions does it take? Check your part 1 answer first: is it a consecutive Fibonacci pair, and what are all the quotients along the way? (Lecture 1’s break pair (832040, 514229) is valid here, but far from the best.) Submit m n in the part 2 form.\nScore: the number of mod operations Euclid performs. Higher is better. Each part has its own leaderboard.\nThis is the course in miniature: part 1 is solved by computing, part 2 by applying a pattern exactly where computing is hopeless. Lecture 3 proves that no pair below the bound beats the best Fibonacci pair.\n\nHand in: Make Euclid work hardest, part 1 (up to 100)\n\n\n\n\nHand in: Make Euclid work hardest, part 2 (up to 10⁹)\n\n\n\n\n\nBadges\nShort puzzles with one exact answer each. Work it out first; you have ten tries per badge.\n\nEuclid by hand\nHow many divisions does Euclid’s algorithm make for gcd(31415, 14142)? Trace it on paper first.\nSource: Levitin, Exercises 1.1, problem 6.\n\n\n\nLocker doors (book puzzle of the week)\n1000 lockers, all closed. On pass i (i = 1, …, 1000) you toggle every i-th locker. How many lockers are open at the end? Find the pattern on 10 lockers by hand before you compute anything.\nSource: Levitin, Exercises 1.1, problem 12.\n\n\n\nGloves in the dark (book puzzle of the week)\n22 gloves: 5 pairs red, 4 pairs yellow, 2 pairs green. How many gloves must you take to be sure of one matching pair in the best case, and in the worst case? Answer with two numbers: best worst.\nSource: Levitin, Exercises 2.1, problem 4a.\n\n\n\nThe average missing sock\nYou wash 5 different pairs of socks and 2 of the 10 socks disappear, every sock equally likely. How many complete pairs do you have on average? Give an exact fraction.\nSource: Levitin, Exercises 2.1, problem 4b.\n\n\n\nSearch on average\nSequential search on n = 199 different keys; the search succeeds with probability 1/4, and a present key is equally likely at every position. How many key comparisons on average? (Exact value.)\nSource: Lecture 2, the average case.\n\n\n\nHow big is a billion?\nHow many bits does the number 1 000 000 000 have?\nSource: Lecture 2, input size of a number.\n\n\n\nCount the inner loop\ncount ← 0\nfor i ← 1 to n do\n    for j ← 1 to i do\n        count ← count + 1\nWhat is count after the loops for n = 1000?\nSource: 2026 exercise sheet 1, task 6.\n\n\n\nUnroll it\nx(n) = x(n − 1) + 7 for n &gt; 1, and x(1) = 3. What is x(100)?\nSource: after the 2026 exercise sheet 1, task 4.\n\n\n\nSeventeen disks\nHow many moves does the Tower of Hanoi need for 17 disks? Solve M(n) = 2M(n − 1) + 1, M(1) = 1 first.\nSource: Lecture 3, Levitin 2.4.\n\n\n\nThe price of recursion\nThe recursive F(n) = F(n − 1) + F(n − 2) with F(0) = 0, F(1) = 1. How many additions does it make to compute F(20)?\nSource: Lecture 3, Levitin 2.5.\n\n\n\nRead the experiment\nYour median times are 5 ms, 20 ms and 80 ms for n = 1000, 2000 and 4000. If T(n) ≈ c · nb, what is b?\nSource: Lecture 3, Levitin 2.6.\n\n\n\n\nKattis\nWrite a program and let Kattis judge it. Join the session’s contest so your solves count on the season table (give your Kattis name once on My nickname).\n\n\n\n\nProblem\nDifficulty\nWhat it practises\n\n\n\n\nCold-puter Science\nEasy 1.2\nA first submission: one pass, one counter\n\n\nSum Kind of Problem\nEasy 1.4\nClosed-form sums instead of loops (Section 2.3)\n\n\nA Different Problem\nEasy 2.1\nReading until end of input; 64-bit integers in C\n\n\nStuck In A Time Loop\nEasy\nA loop that runs exactly n times: count it\n\n\nPot\nEasy\nPowers and digits: the input size of a number\n\n\nPlanina\nEasy\nFind the growth pattern: the count after n steps, as a formula"
   },
   {
     "objectID": "session-route.html",
@@ -53,7 +53,7 @@
     "href": "session-route.html#during-the-week-pick-what-you-like",
     "title": "Delivery route",
     "section": "During the week: pick what you like",
-    "text": "During the week: pick what you like\nEverything here is optional and ungraded. Fifteen minutes or five hours both count; your results show on the leaderboards under your nickname.\n\nMain challenge\nThe parcel service has a depot and 200 drops in a synthetic area of about 20 × 14 km. The coordinates are in the file routing-instance.txt: one line per point, id x y, where id 0 is the depot. Distances are straight lines (Euclidean).\nSubmit: the order in which to visit the drops: the numbers 1 to 200, each exactly once. The route starts and ends at the depot. Score: the total route length in km. Lower is better.\nTwo reference numbers are published with the instance: a lower bound (no route can be shorter than the minimum spanning tree of the points, a fact you will meet in Lectures 12 and 15) and the length of the nearest-neighbour route. The leaderboard also shows each route’s gap to the lower bound. Anything goes: exhaustive search on pieces, greedy ideas, local improvements, your own heuristics. In the last exercise session, volunteers can show how they built their route.\n\nHand in: The delivery route"
+    "text": "During the week: pick what you like\nEverything here is optional and ungraded. Fifteen minutes or five hours both count; your results show on the leaderboards under your nickname.\n\nMain challenge\nThe parcel service has a depot and 200 drops in a synthetic area of about 20 × 14 km. The coordinates are in the file routing-instance.txt: one line per point, id x y, where id 0 is the depot. Distances are straight lines (Euclidean).\nSubmit: the order in which to visit the drops: the numbers 1 to 200, each exactly once. The route starts and ends at the depot. Score: the total route length in km. Lower is better.\nTwo numbers to compare with: the lower bound is 123.531 km (no route can be shorter than the minimum spanning tree of the points, a fact you will meet in Lectures 12 and 15), and the nearest-neighbour route from the depot is 178.447 km. The leaderboard also shows how far above the lower bound each route is. Anything goes: exhaustive search on pieces, greedy ideas, local improvements, your own heuristics. In the last exercise session, volunteers can show how they built their route.\n\nHand in: The delivery route"
   },
   {
     "objectID": "me.html",
@@ -73,64 +73,64 @@
     "objectID": "steppers.html#lecture-1-algorithms-and-problem-solving",
     "href": "steppers.html#lecture-1-algorithms-and-problem-solving",
     "title": "Step through the algorithms",
-    "section": "Lecture 1: Algorithms and problem solving",
-    "text": "Lecture 1: Algorithms and problem solving\n\nConsecutive integer checking (60, 0)\nConsecutive integer checking (60, 24)\nEuclid(60, 24)\nEuclid(832040, 514229)\nSieve(25)"
+    "section": "Lecture 1: Algorithms and Problem Solving",
+    "text": "Lecture 1: Algorithms and Problem Solving\n\nConsecutive integer checking (60, 0)\nConsecutive integer checking (60, 24)\nEuclid(60, 24)\nEuclid(832040, 514229)\nSieve(25)"
   },
   {
-    "objectID": "steppers.html#lecture-2-growth-and-asymptotic-notation",
-    "href": "steppers.html#lecture-2-growth-and-asymptotic-notation",
+    "objectID": "steppers.html#lecture-2-efficiency-i-growth-and-asymptotic-notation",
+    "href": "steppers.html#lecture-2-efficiency-i-growth-and-asymptotic-notation",
     "title": "Step through the algorithms",
-    "section": "Lecture 2: Growth and asymptotic notation",
-    "text": "Lecture 2: Growth and asymptotic notation\n\nSequentialSearch(A, 60000), n = 8\nSequentialSearch(A, 48213), n = 8\nSequentialSearch(A, 50267), n = 8"
+    "section": "Lecture 2: Efficiency I: Growth and Asymptotic Notation",
+    "text": "Lecture 2: Efficiency I: Growth and Asymptotic Notation\n\nSequentialSearch(A, 60000), n = 8\nSequentialSearch(A, 48213), n = 8\nSequentialSearch(A, 50267), n = 8"
   },
   {
-    "objectID": "steppers.html#lecture-3-recurrences-and-experiments",
-    "href": "steppers.html#lecture-3-recurrences-and-experiments",
+    "objectID": "steppers.html#lecture-3-efficiency-ii-recurrences-and-experiments",
+    "href": "steppers.html#lecture-3-efficiency-ii-recurrences-and-experiments",
     "title": "Step through the algorithms",
-    "section": "Lecture 3: Recurrences and experiments",
-    "text": "Lecture 3: Recurrences and experiments\n\nBinary(13)\nF(4), recursive\nHanoi(3, 1, 3, 2)\nMaxElement(A), n = 5\nUniqueElements(A), n = 5\nUniqueElements(A), n = 5"
+    "section": "Lecture 3: Efficiency II: Recurrences and Experiments",
+    "text": "Lecture 3: Efficiency II: Recurrences and Experiments\n\nBinary(13)\nF(4), recursive\nHanoi(3, 1, 3, 2)\nMaxElement(A), n = 5\nUniqueElements(A), n = 5, all different\nUniqueElements(A), n = 5, one duplicate"
   },
   {
-    "objectID": "steppers.html#lecture-4-brute-force",
-    "href": "steppers.html#lecture-4-brute-force",
+    "objectID": "steppers.html#lecture-4-brute-force-sorting-searching-strings-and-geometry",
+    "href": "steppers.html#lecture-4-brute-force-sorting-searching-strings-and-geometry",
     "title": "Step through the algorithms",
-    "section": "Lecture 4: Brute force",
-    "text": "Lecture 4: Brute force\n\nBubbleSort on 89, 45, 68, 90, 29, 34, 17\nBubbleSort on a sorted list\nBruteForceClosestPair(P), n = 7\nBruteForceConvexHull(P), n = 7\nBruteForceStringMatch: NOT in NOBODY_NOTICED_HIM\nBruteForceStringMatch: TORPA in TORGGATAN_TORPAGATAN\nSelectionSort on 89, 45, 68, 90, 29, 34, 17\nSelectionSort on six delivery deadlines\nSequentialSearch2(A, 90342), n = 5\nSequentialSearch2(A, 70001), n = 5"
+    "section": "Lecture 4: Brute Force: Sorting, Searching, Strings and Geometry",
+    "text": "Lecture 4: Brute Force: Sorting, Searching, Strings and Geometry\n\nBubbleSort on 89, 45, 68, 90, 29, 34, 17\nBubbleSort on a sorted list\nBruteForceClosestPair(P), n = 7\nBruteForceConvexHull(P), n = 7\nBruteForceStringMatch: NOT in NOBODY_NOTICED_HIM\nBruteForceStringMatch: TORPA in TORGGATAN_TORPAGATAN\nSelectionSort on 89, 45, 68, 90, 29, 34, 17\nSelectionSort on six delivery deadlines\nSequentialSearch2(A, 90342), n = 5\nSequentialSearch2(A, 70001), n = 5"
   },
   {
-    "objectID": "steppers.html#lecture-5-exhaustive-search",
-    "href": "steppers.html#lecture-5-exhaustive-search",
+    "objectID": "steppers.html#lecture-5-exhaustive-search-and-graph-traversal",
+    "href": "steppers.html#lecture-5-exhaustive-search-and-graph-traversal",
     "title": "Step through the algorithms",
-    "section": "Lecture 5: Exhaustive search",
-    "text": "Lecture 5: Exhaustive search\n\nBFS on the graph of Figure 3.11\nBFS on the delivery road graph\nDFS on the graph of Figure 3.10\nDFS on the road graph, p’s list as s, q\nDFS on the delivery road graph"
+    "section": "Lecture 5: Exhaustive Search and Graph Traversal",
+    "text": "Lecture 5: Exhaustive Search and Graph Traversal\n\nBFS on the graph of Figure 3.11\nBFS on the delivery road graph\nDFS on the graph of Figure 3.10\nDFS on the road graph, p’s list as s, q\nDFS on the delivery road graph"
   },
   {
     "objectID": "steppers.html#lecture-6-decrease-and-conquer",
     "href": "steppers.html#lecture-6-decrease-and-conquer",
     "title": "Step through the algorithms",
-    "section": "Lecture 6: Decrease and conquer",
-    "text": "Lecture 6: Decrease and conquer\n\nBinarySearch for K = 70 in the book’s array\nBinarySearch for id 1600 (not in the list)\nBinarySearch for 1640 in an unsorted copy\nInsertionSort on 89, 45, 68, 90, 29, 34, 17\nInsertionSort on the deadlines with two late orders\nQuickselect for the median of 4, 1, 10, 8, 7, 12, 9, 2, 15\nQuickselect for the median delivery time\nTopological sorting by DFS: the five courses of Figure 4.6\nThe loading plan with manifest before scan\nTopological sorting by DFS: the loading plan"
+    "section": "Lecture 6: Decrease-and-Conquer",
+    "text": "Lecture 6: Decrease-and-Conquer\n\nBinarySearch for K = 70 in the book’s array\nBinarySearch for id 1600 (not in the list)\nBinarySearch for 1640 in an unsorted copy\nInsertionSort on 89, 45, 68, 90, 29, 34, 17\nInsertionSort on the deadlines with two late orders\nQuickselect for the median of 4, 1, 10, 8, 7, 12, 9, 2, 15\nQuickselect for the median delivery time\nTopological sorting by DFS: the five courses of Figure 4.6\nThe loading plan with manifest before scan\nTopological sorting by DFS: the loading plan"
   },
   {
-    "objectID": "steppers.html#lecture-7-mergesort-and-quicksort",
-    "href": "steppers.html#lecture-7-mergesort-and-quicksort",
+    "objectID": "steppers.html#lecture-7-divide-and-conquer-i-mergesort-and-quicksort",
+    "href": "steppers.html#lecture-7-divide-and-conquer-i-mergesort-and-quicksort",
     "title": "Step through the algorithms",
-    "section": "Lecture 7: Mergesort and quicksort",
-    "text": "Lecture 7: Mergesort and quicksort\n\nHoarePartition, the first call of Figure 5.3\nHoarePartition on the deadlines 8 10 7 10 8 9 7 8\nLomutoPartition on the deadlines 8 10 7 10 8 9 7 8\nMerge, the last call of Figure 5.2: B = 2 3 8 9, C = 1 4 5 7\nMergesort on 8, 3, 2, 9, 7, 1, 5, 4 (Figure 5.2)\nMergesort on tonight’s orders, by deadline\nQuicksort on 5, 3, 1, 9, 8, 2, 4, 7 (Figure 5.3)\nQuicksort on tonight’s orders, by deadline\nQuicksort on reverse ordered input 8, …, 1\nQuicksort on sorted input 1, …, 8"
+    "section": "Lecture 7: Divide-and-Conquer I: Mergesort and Quicksort",
+    "text": "Lecture 7: Divide-and-Conquer I: Mergesort and Quicksort\n\nHoarePartition, the first call of Figure 5.3\nHoarePartition on the deadlines 8 10 7 10 8 9 7 8\nLomutoPartition on the deadlines 8 10 7 10 8 9 7 8\nMerge, the last call of Figure 5.2: B = 2 3 8 9, C = 1 4 5 7\nMergesort on 8, 3, 2, 9, 7, 1, 5, 4 (Figure 5.2)\nMergesort on tonight’s orders, by deadline\nQuicksort on 5, 3, 1, 9, 8, 2, 4, 7 (Figure 5.3)\nQuicksort on tonight’s orders, by deadline\nQuicksort on reverse ordered input 8, …, 1\nQuicksort on sorted input 1, …, 8"
   },
   {
-    "objectID": "steppers.html#lecture-8-trees-closest-pair-hull",
-    "href": "steppers.html#lecture-8-trees-closest-pair-hull",
+    "objectID": "steppers.html#lecture-8-divide-and-conquer-ii-trees-closest-pair-and-convex-hull",
+    "href": "steppers.html#lecture-8-divide-and-conquer-ii-trees-closest-pair-and-convex-hull",
     "title": "Step through the algorithms",
-    "section": "Lecture 8: Trees closest pair hull",
-    "text": "Lecture 8: Trees closest pair hull\n\nEfficientClosestPair on the seven drop points\nHeight of the parcel sorter (Figure 5.6)\nInorder of the parcel sorter (Figure 5.6)\nPostorder of the parcel sorter (Figure 5.6)\nPreorder of the parcel sorter (Figure 5.6)\nQuickhull on the seven drop points"
+    "section": "Lecture 8: Divide-and-Conquer II: Trees, Closest Pair and Convex Hull",
+    "text": "Lecture 8: Divide-and-Conquer II: Trees, Closest Pair and Convex Hull\n\nEfficientClosestPair on the seven drop points\nHeight of the parcel sorter (Figure 5.6)\nInorder of the parcel sorter (Figure 5.6)\nPostorder of the parcel sorter (Figure 5.6)\nPreorder of the parcel sorter (Figure 5.6)\nQuickhull on the seven drop points"
   },
   {
     "objectID": "steppers.html#lecture-9-transform-and-conquer",
     "href": "steppers.html#lecture-9-transform-and-conquer",
     "title": "Step through the algorithms",
-    "section": "Lecture 9: Transform and conquer",
-    "text": "Lecture 9: Transform and conquer\n\nAn AVL tree for 5, 6, 8, 3, 2, 4, 7 (Figure 6.6)\nAn AVL tree for seven tracking ids in increasing order\nHeapBottomUp on 2, 9, 7, 6, 5, 8\nHeapsort on 2, 9, 7, 6, 5, 8\nHorner’s rule: p(x) = 2x⁴ − x³ + 3x² + x − 5 at x = 3\na¹³ from the bits of 13, here with a = 3\nPresortMode on 5, 1, 5, 7, 6, 5, 7\nPresortElementUniqueness on five different ids"
+    "section": "Lecture 9: Transform-and-Conquer",
+    "text": "Lecture 9: Transform-and-Conquer\n\nAn AVL tree for 5, 6, 8, 3, 2, 4, 7 (Figure 6.6)\nAn AVL tree for seven tracking ids in increasing order\nHeapBottomUp on 2, 9, 7, 6, 5, 8\nHeapsort on 2, 9, 7, 6, 5, 8\nHorner’s rule: p(x) = 2x⁴ − x³ + 3x² + x − 5 at x = 3\na¹³ from the bits of 13, here with a = 3\nPresortMode on 5, 1, 5, 7, 6, 5, 7\nPresortElementUniqueness on five different ids"
   },
   {
     "objectID": "kattis.html",
@@ -189,18 +189,18 @@
     "text": "← Back"
   },
   {
-    "objectID": "session-e3.html#in-the-room-your-two-hours",
-    "href": "session-e3.html#in-the-room-your-two-hours",
+    "objectID": "session-e3.html#in-the-room",
+    "href": "session-e3.html#in-the-room",
     "title": "E3 · week 5",
-    "section": "In the room: your two hours",
-    "text": "In the room: your two hours\n0:00Reveal. Last week's leaderboard on the screen. Someone explains how they found a top answer: maybe you. You learn the idea behind the best answers.0:10Worked example. The teacher solves one exam-style task on the board, thinking aloud, wrong turns included. Copy the method, not just the answer. It is the model for the sheet.0:30Exercise sheet in pairs: your main job. Trace, count and prove with a partner; check traces in the steppers. Stuck for five minutes? Wave. This is what the exam asks.1:20Fix-ups. The two or three mistakes the teacher saw most, fixed on the board for everyone. Nobody makes them again.1:25Sprint: a team puzzle. Your table is a team. Pencil and paper; one answer form per team (below); the live board is on the projector. Fast, by hand, together.1:45Kick-off. This week's main challenge: first ideas in the room, then it is yours for the week. A head start for the week.\nBring: pencil, paper, and one laptop or phone per table for the forms."
+    "section": "In the room",
+    "text": "In the room\n1Reveal. Last week's leaderboard on the screen. Someone explains how they found a top answer: maybe you. You learn the idea behind the best answers.2Worked example. The teacher solves one exam-style task on the board, thinking aloud, wrong turns included. Copy the method, not just the answer. It is the model for the sheet.3Exercise sheet in pairs: your main job. Trace, count and prove with a partner; check traces in the steppers. Stuck for five minutes? Wave. This is what the exam asks.4Fix-ups. The two or three mistakes the teacher saw most, fixed on the board for everyone. Nobody makes them again.5Team puzzle. Your table is a team: pencil, paper and one answer per table. Fast, by hand, together.6Kick-off. This week's main challenge: first ideas in the room, then it is yours for the week. A head start for the week.\nBring: pencil, paper, and one laptop or phone per table."
   },
   {
     "objectID": "session-e3.html#during-the-week-pick-what-you-like",
     "href": "session-e3.html#during-the-week-pick-what-you-like",
     "title": "E3 · week 5",
     "section": "During the week: pick what you like",
-    "text": "During the week: pick what you like\nEverything here is optional and ungraded. Fifteen minutes or five hours both count; your results show on the leaderboards under your nickname.\n\nMain challenge\nInsert the keys one at a time, in your order, into an empty binary search tree (Levitin 4.5). Inserting a key at depth d costs d comparisons.\nSubmit: a first line board: tall or board: bushy, then the numbers 1 to 1023, each exactly once, in any order (separated by spaces or line breaks). Score: the total number of comparisons. There are two leaderboards: the tallest tree (highest total) and the bushiest tree (lowest total). Hand in once in each form if you want to try both.\n\nHand in: The tallest tree\n\n\n\n\nHand in: The bushiest tree\n\n\n\n\n\nKattis\nWrite a program and let Kattis judge it. Join the session’s contest so your solves count on the season table (give your Kattis name once on My nickname).\n\n\nsortofsorting\npivot\nbuilddeps\nbst"
+    "text": "During the week: pick what you like\nEverything here is optional and ungraded. Fifteen minutes or five hours both count; your results show on the leaderboards under your nickname.\n\nMain challenge\nInsert the keys one at a time, in your order, into an empty binary search tree (Levitin 4.5). Inserting a key at depth d costs d comparisons.\nSubmit: a first line board: tall or board: bushy, then the numbers 1 to 1023, each exactly once, in any order (separated by spaces or line breaks). Score: the total number of comparisons. There are two leaderboards: the tallest tree (highest total) and the bushiest tree (lowest total). Hand in once in each form if you want to try both.\n\nHand in: The tallest tree\n\n\n\n\nHand in: The bushiest tree\n\n\n\n\n\nKattis\nWrite a program and let Kattis judge it. Join the session’s contest so your solves count on the season table (give your Kattis name once on My nickname).\n\n\n\n\nProblem\nDifficulty\nWhat it practises\n\n\n\n\nSort of Sorting\nEasy 1.6\nStable sorting with a comparator (C’s qsort is not stable: why does that matter here?)\n\n\nPivot\nEasy 1.9\nThe partition property, checked in linear time\n\n\nBuild Dependencies\nMedium 3.4, stretch\nTopological sorting\n\n\nBinary search tree\nMedium 3.3, stretch\nWhy plain insertion is too slow for sorted input, and what to do instead"
   },
   {
     "objectID": "session-e6.html",
@@ -210,11 +210,11 @@
     "text": "← Back"
   },
   {
-    "objectID": "session-e6.html#in-the-room-your-two-hours",
-    "href": "session-e6.html#in-the-room-your-two-hours",
+    "objectID": "session-e6.html#in-the-room",
+    "href": "session-e6.html#in-the-room",
     "title": "E6 · week 9",
-    "section": "In the room: your two hours",
-    "text": "In the room: your two hours\n0:00Reveal. Last week's leaderboard on the screen. Someone explains how they found a top answer: maybe you. You learn the idea behind the best answers.0:10Worked example. The teacher solves one exam-style task on the board, thinking aloud, wrong turns included. Copy the method, not just the answer. It is the model for the sheet.0:30Exercise sheet in pairs: your main job. Trace, count and prove with a partner; check traces in the steppers. Stuck for five minutes? Wave. This is what the exam asks.1:20Fix-ups. The two or three mistakes the teacher saw most, fixed on the board for everyone. Nobody makes them again.1:25Sprint: a team puzzle. Your table is a team. Pencil and paper; one answer form per team (below); the live board is on the projector. Fast, by hand, together.1:45Kick-off. This week's main challenge: first ideas in the room, then it is yours for the week. A head start for the week.\nBring: pencil, paper, and one laptop or phone per table for the forms."
+    "section": "In the room",
+    "text": "In the room\n1Reveal. Last week's leaderboard on the screen. Someone explains how they found a top answer: maybe you. You learn the idea behind the best answers.2Worked example. The teacher solves one exam-style task on the board, thinking aloud, wrong turns included. Copy the method, not just the answer. It is the model for the sheet.3Exercise sheet in pairs: your main job. Trace, count and prove with a partner; check traces in the steppers. Stuck for five minutes? Wave. This is what the exam asks.4Fix-ups. The two or three mistakes the teacher saw most, fixed on the board for everyone. Nobody makes them again.5Team puzzle. Your table is a team: pencil, paper and one answer per table. Fast, by hand, together.6Kick-off. This week's main challenge: first ideas in the room, then it is yours for the week. A head start for the week.\nBring: pencil, paper, and one laptop or phone per table."
   },
   {
     "objectID": "session-e6.html#during-the-week-pick-what-you-like",
@@ -231,18 +231,18 @@
     "text": "← Back"
   },
   {
-    "objectID": "session-e2.html#in-the-room-your-two-hours",
-    "href": "session-e2.html#in-the-room-your-two-hours",
+    "objectID": "session-e2.html#in-the-room",
+    "href": "session-e2.html#in-the-room",
     "title": "E2 · week 4",
-    "section": "In the room: your two hours",
-    "text": "In the room: your two hours\n0:00Reveal. Last week's leaderboard on the screen. Someone explains how they found a top answer: maybe you. You learn the idea behind the best answers.0:10Worked example. The teacher solves one exam-style task on the board, thinking aloud, wrong turns included. Copy the method, not just the answer. It is the model for the sheet.0:30Exercise sheet in pairs: your main job. Trace, count and prove with a partner; check traces in the steppers. Stuck for five minutes? Wave. This is what the exam asks.1:20Fix-ups. The two or three mistakes the teacher saw most, fixed on the board for everyone. Nobody makes them again.1:25Sprint: a team puzzle. Your table is a team. Pencil and paper; one answer form per team (below); the live board is on the projector. Fast, by hand, together.1:45Kick-off. This week's main challenge: first ideas in the room, then it is yours for the week. A head start for the week.\nBring: pencil, paper, and one laptop or phone per table for the forms."
+    "section": "In the room",
+    "text": "In the room\n1Reveal. Last week's leaderboard on the screen. Someone explains how they found a top answer: maybe you. You learn the idea behind the best answers.2Worked example. The teacher solves one exam-style task on the board, thinking aloud, wrong turns included. Copy the method, not just the answer. It is the model for the sheet.3Exercise sheet in pairs: your main job. Trace, count and prove with a partner; check traces in the steppers. Stuck for five minutes? Wave. This is what the exam asks.4Fix-ups. The two or three mistakes the teacher saw most, fixed on the board for everyone. Nobody makes them again.5Team puzzle. Your table is a team: pencil, paper and one answer per table. Fast, by hand, together.6Kick-off. This week's main challenge: first ideas in the room, then it is yours for the week. A head start for the week.\nBring: pencil, paper, and one laptop or phone per table."
   },
   {
     "objectID": "session-e2.html#during-the-week-pick-what-you-like",
     "href": "session-e2.html#during-the-week-pick-what-you-like",
     "title": "E2 · week 4",
     "section": "During the week: pick what you like",
-    "text": "During the week: pick what you like\nEverything here is optional and ungraded. Fifteen minutes or five hours both count; your results show on the leaderboards under your nickname.\n\nMain challenge\nBrute-force string matching (Levitin 3.2) tries every shift of the pattern along the text and compares characters from left to right until a mismatch. The checker counts every character comparison over all shifts.\nSubmit: two lines: a text of exactly 1000 characters and a pattern of exactly 10 characters, both using only a and b. The pattern must occur exactly once in the text. Score: the total number of character comparisons. Higher is better. Can you reach the worst case from the lecture?\n\nHand in: The slowest search\n\n\n\n\n\nKattis\nWrite a program and let Kattis judge it. Join the session’s contest so your solves count on the season table (give your Kattis name once on My nickname).\n\n\ndicecup\nreachableroads\ncountingstars\ngrid\n4thought"
+    "text": "During the week: pick what you like\nEverything here is optional and ungraded. Fifteen minutes or five hours both count; your results show on the leaderboards under your nickname.\n\nMain challenge\nBrute-force string matching (Levitin 3.2) tries every shift of the pattern along the text and compares characters from left to right until a mismatch. The checker counts every character comparison over all shifts.\nSubmit: two lines: a text of exactly 1000 characters and a pattern of exactly 10 characters, both using only a and b. The pattern must occur exactly once in the text. Score: the total number of character comparisons. Higher is better. Can you reach the worst case from the lecture?\n\nHand in: The slowest search\n\n\n\n\n\nKattis\nWrite a program and let Kattis judge it. Join the session’s contest so your solves count on the season table (give your Kattis name once on My nickname).\n\n\n\n\nProblem\nDifficulty\nWhat it practises\n\n\n\n\nDice Cup\nEasy 1.4\nEnumerating every pair\n\n\nReachable Roads\nEasy 1.6\nConnected components with DFS\n\n\nCounting Stars\nEasy 2.2\nDFS (flood fill) on a grid\n\n\nGrid\nEasy 2.3\nBFS for the fewest moves\n\n\n4 thought\nEasy 2.5\nExhaustive search over all expressions"
   },
   {
     "objectID": "challenges.html",
@@ -263,7 +263,7 @@
     "href": "challenges.html#e1-make-euclid-work-hardest-two-parts",
     "title": "Rules",
     "section": "E1 · Make Euclid work hardest (two parts)",
-    "text": "E1 · Make Euclid work hardest (two parts)\nEuclid’s algorithm (Levitin 1.1) computes gcd(m, n) by repeating r ← m mod n; m ← n; n ← r while n ≠ 0. Which pair of numbers makes it divide most often?\nPart 1 (small numbers). Find the pair with 1 ≤ n ≤ m ≤ 100 that needs the most divisions. There are only 5050 pairs: a short program that tries them all, counting divisions as in Lecture 1, finds the answer in a blink. Submit m n in the part 1 form below.\nPart 2 (huge numbers). The same question with 1 ≤ n ≤ m ≤ 1 000 000 000. Now there are about 5 · 10¹⁷ pairs; trying them all would take longer than anyone has. You already know where to look: Lectures 1 and 2 measured that consecutive Fibonacci numbers make Euclid work hardest. The challenge is to apply that exactly. Which consecutive pair is the largest that still fits under the bound, and how many divisions does it take? Check your part 1 answer first: is it a consecutive Fibonacci pair, and what are all the quotients along the way? (Lecture 1’s break pair (832040, 514229) is valid here, but far from the best.) Submit m n in the part 2 form.\nScore: the number of mod operations Euclid performs. Higher is better. Each part has its own leaderboard.\nThis is the course in miniature: part 1 is solved by computing, part 2 by applying a pattern exactly where computing is hopeless. Lecture 3 proves that no pair below the bound beats the best Fibonacci pair."
+    "text": "E1 · Make Euclid work hardest (two parts)\nEuclid’s algorithm (Levitin 1.1) computes gcd(m, n) by repeating r ← m mod n; m ← n; n ← r while n ≠ 0. Which pair of numbers makes it divide most often?\nPart 1 (small numbers). Find the pair with 1 ≤ n ≤ m ≤ 100 that needs the most divisions. There are only 5050 pairs: a short program that tries them all, counting divisions as in Lecture 1, finds the answer in a blink. Submit m n in the part 1 form below.\nPart 2 (huge numbers). The same question with 1 ≤ n ≤ m ≤ 1 000 000 000. Now there are about 5 · 10¹⁷ pairs; trying them all would take longer than anyone has. You already know where to look: Lectures 1 and 2 measured that consecutive Fibonacci numbers make Euclid work hardest. The challenge is to apply that exactly. Which consecutive pair is the largest that still fits under the bound, and how many divisions does it take? Check your part 1 answer first: is it a consecutive Fibonacci pair, and what are all the quotients along the way? (Lecture 1’s break pair (832040, 514229) is valid here, but far from the best.) Submit m n in the part 2 form.\nScore: the number of mod operations Euclid performs. Higher is better. Each part has its own leaderboard.\nThis is the course in miniature: part 1 is solved by computing, part 2 by applying a pattern exactly where computing is hopeless. Lecture 3 proves that no pair below the bound beats the best Fibonacci pair."
   },
   {
     "objectID": "challenges.html#e2-the-slowest-search",
@@ -305,7 +305,7 @@
     "href": "challenges.html#the-delivery-route-challenge-lecture-5-to-the-last-exercise-session",
     "title": "Rules",
     "section": "The delivery-route challenge (Lecture 5 to the last exercise session)",
-    "text": "The delivery-route challenge (Lecture 5 to the last exercise session)\nThe parcel service has a depot and 200 drops in a synthetic area of about 20 × 14 km. The coordinates are in the file routing-instance.txt: one line per point, id x y, where id 0 is the depot. Distances are straight lines (Euclidean).\nSubmit: the order in which to visit the drops: the numbers 1 to 200, each exactly once. The route starts and ends at the depot. Score: the total route length in km. Lower is better.\nTwo reference numbers are published with the instance: a lower bound (no route can be shorter than the minimum spanning tree of the points, a fact you will meet in Lectures 12 and 15) and the length of the nearest-neighbour route. The leaderboard also shows each route’s gap to the lower bound. Anything goes: exhaustive search on pieces, greedy ideas, local improvements, your own heuristics. In the last exercise session, volunteers can show how they built their route."
+    "text": "The delivery-route challenge (Lecture 5 to the last exercise session)\nThe parcel service has a depot and 200 drops in a synthetic area of about 20 × 14 km. The coordinates are in the file routing-instance.txt: one line per point, id x y, where id 0 is the depot. Distances are straight lines (Euclidean).\nSubmit: the order in which to visit the drops: the numbers 1 to 200, each exactly once. The route starts and ends at the depot. Score: the total route length in km. Lower is better.\nTwo numbers to compare with: the lower bound is 123.531 km (no route can be shorter than the minimum spanning tree of the points, a fact you will meet in Lectures 12 and 15), and the nearest-neighbour route from the depot is 178.447 km. The leaderboard also shows how far above the lower bound each route is. Anything goes: exhaustive search on pieces, greedy ideas, local improvements, your own heuristics. In the last exercise session, volunteers can show how they built their route."
   },
   {
     "objectID": "challenges.html#practice-problems-on-kattis",
@@ -326,7 +326,7 @@
     "href": "index.html#the-plan",
     "title": "See it run. Count it. Beat it.",
     "section": "The plan",
-    "text": "The plan\n\n\n\nSession\nWeek\nLectures\nChallenge\n\n\n\n\nE1\n3\n1-3\nMake Euclid work hardest\n\n\nE2\n4\n4-5\nThe slowest search\n\n\nE3\n5\n6-8\nThe tallest and the bushiest tree\n\n\nE4\n7\n9-11\nJam the hash table\n\n\nE5\n8\n12-13\nCoins that fool greedy\n\n\nE6\n9\n14-15\nFool the nearest neighbour\n\n\nL5-E6\n3-9\n5-15\nThe delivery route (runs all course)\n\n\n\nUpdated 2026-12-27."
+    "text": "The plan\n\n\n\nSession\nWeek\nLectures\nChallenge\n\n\n\n\nE1\n3\n1-3\nMake Euclid work hardest\n\n\nE2\n4\n4-5\nThe slowest search\n\n\nE3\n5\n6-8\nThe tallest and the bushiest tree\n\n\nE4\n7\n9-11\nJam the hash table\n\n\nE5\n8\n12-13\nCoins that fool greedy\n\n\nE6\n9\n14-15\nFool the nearest neighbour\n\n\nRoute\n3-9\n5-15\nThe delivery route, open from Lecture 5 to the last session\n\n\n\nUpdated 2026-12-29."
   },
   {
     "objectID": "session-e5.html",
@@ -336,18 +336,18 @@
     "text": "← Back"
   },
   {
-    "objectID": "session-e5.html#in-the-room-your-two-hours",
-    "href": "session-e5.html#in-the-room-your-two-hours",
+    "objectID": "session-e5.html#in-the-room",
+    "href": "session-e5.html#in-the-room",
     "title": "E5 · week 8",
-    "section": "In the room: your two hours",
-    "text": "In the room: your two hours\n0:00Reveal. Last week's leaderboard on the screen. Someone explains how they found a top answer: maybe you. You learn the idea behind the best answers.0:10Worked example. The teacher solves one exam-style task on the board, thinking aloud, wrong turns included. Copy the method, not just the answer. It is the model for the sheet.0:30Exercise sheet in pairs: your main job. Trace, count and prove with a partner; check traces in the steppers. Stuck for five minutes? Wave. This is what the exam asks.1:20Fix-ups. The two or three mistakes the teacher saw most, fixed on the board for everyone. Nobody makes them again.1:25Sprint: a team puzzle. Your table is a team. Pencil and paper; one answer form per team (below); the live board is on the projector. Fast, by hand, together.1:45Kick-off. This week's main challenge: first ideas in the room, then it is yours for the week. A head start for the week.\nBring: pencil, paper, and one laptop or phone per table for the forms."
+    "section": "In the room",
+    "text": "In the room\n1Reveal. Last week's leaderboard on the screen. Someone explains how they found a top answer: maybe you. You learn the idea behind the best answers.2Worked example. The teacher solves one exam-style task on the board, thinking aloud, wrong turns included. Copy the method, not just the answer. It is the model for the sheet.3Exercise sheet in pairs: your main job. Trace, count and prove with a partner; check traces in the steppers. Stuck for five minutes? Wave. This is what the exam asks.4Fix-ups. The two or three mistakes the teacher saw most, fixed on the board for everyone. Nobody makes them again.5Team puzzle. Your table is a team: pencil, paper and one answer per table. Fast, by hand, together.6Kick-off. This week's main challenge: first ideas in the room, then it is yours for the week. A head start for the week.\nBring: pencil, paper, and one laptop or phone per table."
   },
   {
     "objectID": "session-e5.html#during-the-week-pick-what-you-like",
     "href": "session-e5.html#during-the-week-pick-what-you-like",
     "title": "E5 · week 8",
     "section": "During the week: pick what you like",
-    "text": "During the week: pick what you like\nEverything here is optional and ungraded. Fifteen minutes or five hours both count; your results show on the leaderboards under your nickname.\n\nMain challenge\nGreedy change-making always takes the largest coin that fits. For the coins 1, 5, 10 and 25 this is always optimal; for 1, 3 and 4 it is not (6 = 4 + 1 + 1 by greedy, but 3 + 3 uses only two coins).\nSubmit: 3 to 6 different coin values between 1 and 100, including 1. Score: the number of amounts from 1 to 200 for which greedy uses more coins than the optimum (found by the dynamic-programming algorithm of Levitin 8.1). Higher is better; ties are broken by the total number of extra coins.\n\nHand in: Coins that fool greedy\n\n\n\n\n\nKattis\nWrite a program and let Kattis judge it. Join the session’s contest so your solves count on the season table (give your Kattis name once on My nickname).\n\n\nnatjecanje\nsquarepegs\npaintball\nmaxflow"
+    "text": "During the week: pick what you like\nEverything here is optional and ungraded. Fifteen minutes or five hours both count; your results show on the leaderboards under your nickname.\n\nMain challenge\nGreedy change-making always takes the largest coin that fits. For the coins 1, 5, 10 and 25 this is always optimal; for 1, 3 and 4 it is not (6 = 4 + 1 + 1 by greedy, but 3 + 3 uses only two coins).\nSubmit: 3 to 6 different coin values between 1 and 100, including 1. Score: the number of amounts from 1 to 200 for which greedy uses more coins than the optimum (found by the dynamic-programming algorithm of Levitin 8.1). Higher is better; ties are broken by the total number of extra coins.\n\nHand in: Coins that fool greedy\n\n\n\n\n\nKattis\nWrite a program and let Kattis judge it. Join the session’s contest so your solves count on the season table (give your Kattis name once on My nickname).\n\n\n\n\nProblem\nDifficulty\nWhat it practises\n\n\n\n\nNatjecanje\nEasy 1.7\nA greedy rule, checked against brute force (there are at most 10 teams)\n\n\nSquare Peg in a Round Hole\nEasy 2.0\nSorting, then greedy matching\n\n\nPaintball\nEasy 2.5\nBipartite matching\n\n\nMaximum Flow\nMedium 3.1, stretch\nMaximum flow with augmenting paths"
   },
   {
     "objectID": "leaderboards.html",
