@@ -18,7 +18,7 @@
     "href": "session-e4.html#during-the-week-pick-what-you-like",
     "title": "E4 · week 7",
     "section": "During the week: pick what you like",
-    "text": "During the week: pick what you like\nEverything here is optional and ungraded. Fifteen minutes or five hours both count; your results show on the leaderboards under your nickname.\n\nMain challenge\nEach word gets a hash value by Horner’s rule (Levitin 6.5), with a = 1, b = 2, …, z = 26 and base 31, taken mod 101: h(w) = ((…((c₁ · 31 + c₂) · 31 + c₃) …) · 31 + cₖ) mod 101. The words are inserted in your order into an empty table of 101 cells with linear probing (Levitin 7.3): if a cell is taken, try the next one, wrapping around. Every cell inspected counts as one probe.\nSubmit: exactly 50 different words of 1-12 lowercase letters (a-z). Score: the total number of probes for all 50 insertions. Higher is better.\n\nHand in: Jam the hash table\n\n\n\n\n\nKattis\nWrite a program and let Kattis judge it. Join the session’s contest so your solves count on the season table (give your Kattis name once on My nickname).\n\n\n\n\nProblem\nDifficulty\nWhat it practises\n\n\n\n\nAkcija\nEasy 1.4\nPresorting makes the best choice obvious\n\n\nKnapsack\nEasy 2.4\nThe 0/1 knapsack table with recovery of the chosen items\n\n\nWalrus Weights\nEasy 2.4\nSubset sums as a dynamic-programming table\n\n\nRestaurant Orders\nMedium 3.1, stretch\nCounting solutions in a DP table and recovering the unique one"
+    "text": "During the week: pick what you like\nEverything here is optional and ungraded. Fifteen minutes or five hours both count; your results show on the leaderboards under your nickname.\n\nMain challenge\nEach word gets a hash address by Horner’s rule (Levitin 6.5), with a = 1, b = 2, …, z = 26 and base 31, taken mod 101: h(w) = ((…((c₁ · 31 + c₂) · 31 + c₃) …) · 31 + cₖ) mod 101. The words are inserted in your order into an empty table of 101 cells with linear probing (Levitin 7.3): if a cell is taken, try the next one, wrapping around. Every cell inspected counts as one probe.\nSubmit: exactly 50 different words of 1-12 lowercase letters (a-z). Score: the total number of probes for all 50 insertions. Higher is better.\n\nHand in: Jam the hash table\n\n\n\n\n\nKattis\nWrite a program and let Kattis judge it. Join the session’s contest so your solves count on the season table (give your Kattis name once on My nickname).\n\n\n\n\nProblem\nDifficulty\nWhat it practises\n\n\n\n\nAkcija\nEasy 1.4\nPresorting makes the best choice obvious\n\n\nKnapsack\nEasy 2.4\nThe 0/1 knapsack table with recovery of the chosen items\n\n\nWalrus Weights\nEasy 2.4\nSubset sums as a dynamic-programming table\n\n\nRestaurant Orders\nMedium 3.1, stretch\nCounting solutions in a DP table and recovering the unique one"
   },
   {
     "objectID": "session-e1.html",
@@ -131,6 +131,48 @@
     "title": "Step through the algorithms",
     "section": "Lecture 9: Transform-and-Conquer",
     "text": "Lecture 9: Transform-and-Conquer\n\nAn AVL tree for 5, 6, 8, 3, 2, 4, 7 (Figure 6.6)\nAn AVL tree for seven tracking ids in increasing order\nHeapBottomUp on 2, 9, 7, 6, 5, 8\nHeapsort on 2, 9, 7, 6, 5, 8\nHorner’s rule: p(x) = 2x⁴ − x³ + 3x² + x − 5 at x = 3\na¹³ from the bits of 13, here with a = 3\nPresortMode on 5, 1, 5, 7, 6, 5, 7\nPresortElementUniqueness on five different ids"
+  },
+  {
+    "objectID": "steppers.html#lecture-10-space-and-time-trade-offs",
+    "href": "steppers.html#lecture-10-space-and-time-trade-offs",
+    "title": "Step through the algorithms",
+    "section": "Lecture 10: Space and Time Trade-Offs",
+    "text": "Lecture 10: Space and Time Trade-Offs\n\nBoyer-Moore: BAOBAB in the book’s text\nTwo searches in the book’s B-tree of order 4 (Figure 7.8)\nDistributionCountingSort on 13, 11, 12, 13, 12, 12\nHorspool: BARBER in the book’s text\nHorspool: LINDVAGEN after ALLEN\nHorspool: TORPA in the street line\nLinear probing: eight words, a search and a deletion"
+  },
+  {
+    "objectID": "steppers.html#lecture-11-dynamic-programming",
+    "href": "steppers.html#lecture-11-dynamic-programming",
+    "title": "Step through the algorithms",
+    "section": "Lecture 11: Dynamic Programming",
+    "text": "Lecture 11: Dynamic Programming\n\nChangeMaking: 6 kronor with coins of 1, 3 and 4\nCoinRow on 5, 1, 2, 10, 6, 2, and the way back\nFloyd on the book’s digraph\nThe knapsack table for the book’s four items\nMFKnapsack(4, 5): the book’s four items\nRobotCoinCollection on the book’s board\nWhich parcels are in the van? The way back from 78\nWarshall on the book’s digraph"
+  },
+  {
+    "objectID": "steppers.html#lecture-12-greedy-algorithms",
+    "href": "steppers.html#lecture-12-greedy-algorithms",
+    "title": "Step through the algorithms",
+    "section": "Lecture 12: Greedy Algorithms",
+    "text": "Lecture 12: Greedy Algorithms\n\nDijkstra on Lecture 5’s road map, from the depot p\nDijkstra: the shortest ways from a\nHuffman: join the two lightest trees, again and again\nKruskal with union-find: the shortest road first\nPrim: plough the fewest kilometres, from depot a\nA parcel changes vans: every stop is split"
+  },
+  {
+    "objectID": "steppers.html#lecture-13-iterative-improvement-flows-and-matchings",
+    "href": "steppers.html#lecture-13-iterative-improvement-flows-and-matchings",
+    "title": "Step through the algorithms",
+    "section": "Lecture 13: Iterative Improvement: Flows and Matchings",
+    "text": "Lecture 13: Iterative Improvement: Flows and Matchings\n\nMaximum flow: from the warehouse 1 to the hub 6\nMaximum flow in a larger town: from the warehouse s to the hub t\nMaximum matching: from two pairs to five\nMaximum matching: five drivers (V) and five vans (U)\nStable marriage: the drivers B, J and T ask\nStable marriage with four drivers: the drivers ask\nStable marriage with four drivers: the routes ask"
+  },
+  {
+    "objectID": "steppers.html#lecture-14-limits-lower-bounds-p-and-np",
+    "href": "steppers.html#lecture-14-limits-lower-bounds-p-and-np",
+    "title": "Step through the algorithms",
+    "section": "Lecture 14: Limits: Lower Bounds, P and NP",
+    "text": "Lecture 14: Limits: Lower Bounds, P and NP\n\nPlay against the adversary\nChecking the guess D 1 2 3 4 5 6\nChecking the guess D 5 4 3 2 1 6\nThe number game: always ask about the middle\nThe number game: always ask a quarter of the way in\nSix open roads as a travelling salesman problem\nSeven open roads as a travelling salesman problem\nInsertion sort on three parcels: one way through the tree"
+  },
+  {
+    "objectID": "steppers.html#lecture-15-backtracking-branch-and-bound-and-approximation",
+    "href": "steppers.html#lecture-15-backtracking-branch-and-bound-and-approximation",
+    "title": "Step through the algorithms",
+    "section": "Lecture 15: Backtracking, Branch-and-Bound and Approximation",
+    "text": "Lecture 15: Backtracking, Branch-and-Bound and Approximation\n\nTwice around the tree: the book’s five places\nTwice around the tree: seven drops\nFour drivers and four routes: the cheapest plan\nExactly 15 kg from parcels of 3, 5, 6 and 7 kg\nFour queens: the search up to the first solution\nUntangle the route\nFour parcels and a van for 10 kg: the best load\nTwelve parcels and a van for 30 kg: two numbers that meet"
   },
   {
     "objectID": "kattis.html",
@@ -284,7 +326,7 @@
     "href": "challenges.html#e4-jam-the-hash-table",
     "title": "Rules",
     "section": "E4 · Jam the hash table",
-    "text": "E4 · Jam the hash table\nEach word gets a hash value by Horner’s rule (Levitin 6.5), with a = 1, b = 2, …, z = 26 and base 31, taken mod 101: h(w) = ((…((c₁ · 31 + c₂) · 31 + c₃) …) · 31 + cₖ) mod 101. The words are inserted in your order into an empty table of 101 cells with linear probing (Levitin 7.3): if a cell is taken, try the next one, wrapping around. Every cell inspected counts as one probe.\nSubmit: exactly 50 different words of 1-12 lowercase letters (a-z). Score: the total number of probes for all 50 insertions. Higher is better."
+    "text": "E4 · Jam the hash table\nEach word gets a hash address by Horner’s rule (Levitin 6.5), with a = 1, b = 2, …, z = 26 and base 31, taken mod 101: h(w) = ((…((c₁ · 31 + c₂) · 31 + c₃) …) · 31 + cₖ) mod 101. The words are inserted in your order into an empty table of 101 cells with linear probing (Levitin 7.3): if a cell is taken, try the next one, wrapping around. Every cell inspected counts as one probe.\nSubmit: exactly 50 different words of 1-12 lowercase letters (a-z). Score: the total number of probes for all 50 insertions. Higher is better."
   },
   {
     "objectID": "challenges.html#e5-coins-that-fool-greedy",
@@ -326,7 +368,7 @@
     "href": "index.html#the-plan",
     "title": "See it run. Count it. Beat it.",
     "section": "The plan",
-    "text": "The plan\n\n\n\nSession\nWeek\nLectures\nChallenge\n\n\n\n\nE1\n3\n1-3\nMake Euclid work hardest\n\n\nE2\n4\n4-5\nThe slowest search\n\n\nE3\n5\n6-8\nThe tallest and the bushiest tree\n\n\nE4\n7\n9-11\nJam the hash table\n\n\nE5\n8\n12-13\nCoins that fool greedy\n\n\nE6\n9\n14-15\nFool the nearest neighbour\n\n\nRoute\n3-9\n5-15\nThe delivery route, open from Lecture 5 to the last session\n\n\n\nUpdated 2026-12-29."
+    "text": "The plan\n\n\n\nSession\nWeek\nLectures\nChallenge\n\n\n\n\nE1\n3\n1-3\nMake Euclid work hardest\n\n\nE2\n4\n4-5\nThe slowest search\n\n\nE3\n5\n6-8\nThe tallest and the bushiest tree\n\n\nE4\n7\n9-11\nJam the hash table\n\n\nE5\n8\n12-13\nCoins that fool greedy\n\n\nE6\n9\n14-15\nFool the nearest neighbour\n\n\nRoute\n3-9\n5-15\nThe delivery route, open from Lecture 5 to the last session\n\n\n\nUpdated 2027-01-02."
   },
   {
     "objectID": "session-e5.html",

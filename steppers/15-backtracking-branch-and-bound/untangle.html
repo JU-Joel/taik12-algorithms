@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Untangle the route · step by step</title>
+<style>
+:root { --ink:#3F3F3F; --purple:#951A80; --purple-light:#F3E8F2; --teal:#1F6373; --teal-light:#E2EFEE; --hl:#FFF3D1; --grey:#636467; --grey-light:#EAEAEA; --red:#C0392B; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Arial,Helvetica,sans-serif; font-size:18px; line-height:1.45; color:var(--ink); background:#fff; }
+main { max-width:1240px; margin:0 auto; padding:24px 16px 40px; }
+h1 { font-size:28px; margin:0 0 4px; text-wrap:balance; }
+h2 { font-size:20px; margin:0 0 10px; color:var(--purple); }
+.src { color:var(--teal); font-weight:bold; margin:0 0 14px; }
+.controls { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0; align-items:center; }
+.grid { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:20px; align-items:start; }
+@media (max-width:900px) { .grid { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:500px) { h1 { font-size:23px; } .panel { padding:10px; } }
+.panel { border:3px solid var(--purple-light); border-radius:14px; padding:16px; }
+button { font:inherit; padding:9px 16px; border-radius:10px; border:2px solid var(--purple); background:#fff; color:var(--purple); cursor:pointer; }
+button.primary, button[aria-pressed="true"] { background:var(--purple); color:#fff; }
+button:disabled { opacity:.45; cursor:default; }
+button:focus-visible, summary:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+svg { display:block; width:100%; height:auto; }
+.place { cursor:pointer; }
+.place:focus { outline:none; }
+.place:focus-visible circle { stroke:var(--teal); stroke-width:8; }
+.numbers { display:grid; grid-template-columns:1fr auto; gap:4px 14px; margin:0 0 12px; align-items:baseline; }
+.numbers dt { margin:0; } .numbers dd { margin:0; text-align:right; font-size:24px; font-weight:bold; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.say { min-height:5.8em; margin:0 0 12px; padding:10px 14px; border-radius:10px; background:var(--hl); }
+.road { white-space:nowrap; }
+.done { background:var(--teal-light); border-left:6px solid var(--teal); border-radius:8px; }
+ol { margin:0; padding-left:2em; } li { padding:1px 0; }
+details { margin:18px 0 0; } summary { cursor:pointer; color:var(--purple); font-weight:bold; }
+table { border-collapse:collapse; margin:10px 0; } th, td { border-bottom:1px solid var(--grey-light); padding:3px 9px; text-align:right; }
+.scroll { overflow-x:auto; }
+</style><link rel="icon" href="../../images/favicon.svg" type="image/svg+xml"></head>
+<body><nav style="background:#951A80;color:#fff;font:15px/1.4 Arial,sans-serif;padding:10px 18px;display:flex;gap:18px;align-items:center;border-bottom:4px solid #FDC743"><a href="../../steppers.html" style="color:#fff;font-weight:700;text-decoration:none">← All steppers</a><a href="../../index.html" style="color:#fff;text-decoration:none">Home</a><span style="opacity:.85">Algorithms (TAIK12) · Challenges and steppers</span></nav><main>
+<h1>Untangle the route</h1>
+<p class="src">Turning a piece of a round trip · after Levitin 12.3 · nothing you do here is stored or sent</p>
+<p>A van starts at the depot D, visits 12 drops and comes home. Choose the <strong>first</strong> and the <strong>last</strong> place of a piece of the trip: the van then drives this piece the other way round. Can you reach the length that no trip can beat?</p>
+<div class="controls" role="group" aria-label="Choose a map"><button data-map="0">Map 1</button><button data-map="1">Map 2</button><button data-map="2">Map 3</button></div>
+<div class="grid">
+  <section class="panel" aria-labelledby="h-map"><h2 id="h-map">The trip</h2><div id="map"></div><p id="order"></p></section>
+  <section class="panel" aria-labelledby="h-km"><h2 id="h-km">Two numbers</h2>
+    <dl class="numbers"><dt>Your trip</dt><dd id="km"></dd><dt>No trip is shorter than</dt><dd id="bound"></dd><dt>Between them</dt><dd id="gap"></dd></dl>
+    <p class="say" id="say" aria-live="polite"></p>
+    <div class="controls"><button class="primary" id="turn">Turn this piece</button><button id="undo">Undo</button></div>
+    <div class="controls"><button id="hint">Show a turn that helps</button><button id="other">Another first trip</button></div>
+    <h2>Turns so far: <span id="count">0</span></h2><ol id="log"></ol>
+  </section>
+</div>
+<details><summary>How can we know that no trip is shorter?</summary>
+<p>Every place has a <strong>toll</strong>, which may be negative. A road costs its length and the tolls of its two ends. A round trip passes every place once, so it pays every toll twice, whatever its order. Leave out D and take the lightest tree of the 12 drops with these costs, and then the two cheapest roads from D. No round trip can cost less than that. Subtract every toll twice, and you have a length that no trip can beat.</p>
+<div class="scroll"><table id="tolls"></table></div>
+<p>The tolls were chosen well: on these maps, the tree with D’s two roads <em>is</em> a round trip. You can check it with a pencil, or ask for a hint and play.</p></details>
+</main>
+<script>
+const MAPS = [{"at":[[7,9],[20,1],[15,12],[19,6],[2,6],[7,1],[10,9],[2,2],[15,1],[10,0],[12,12],[16,8],[20,11]],"toll":[0,0,0,0.4,0,0,0,0,0,0,0,0.4,-0.9],"starts":[0,5,8,1]},{"at":[[7,7],[19,6],[1,4],[15,3],[19,2],[14,10],[1,0],[16,7],[9,10],[6,2],[20,10],[1,9],[11,4]],"toll":[0,1.2,0.8,0,-0.8,0,-0.8,0.8,0,0.4,-1.2,-1.2,0.8],"starts":[0,6,4,9]},{"at":[[14,6],[8,10],[5,3],[19,0],[19,3],[2,12],[2,3],[9,0],[16,11],[19,11],[13,1],[8,7],[5,9]],"toll":[0,0.3,0.6,-0.6,0.4,-2.5,-1.8,0,0.5,0,2.6,0.1,0.3],"starts":[0,8,5,10]}];
+const el = (id) => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+let i = 0;                       // the audit of the step-by-step pages sets it and calls show()
+let map = 0, first = 0, trip = [], past = [], log = [], pick = [], said = '';
+
+const name = (v) => v === 0 ? 'D' : String(v);
+const km = (u, v) => Math.hypot(MAPS[map].at[u][0] - MAPS[map].at[v][0], MAPS[map].at[u][1] - MAPS[map].at[v][1]);
+const n = 13, length = (t) => t.reduce((s, v, k) => s + km(v, t[(k + 1) % n]), 0);
+const round = (x) => (Math.round(x * 10) / 10).toFixed(1);
+
+function nearest(from) {         // always to the nearest place that is left; then written from the depot
+  const left = Array.from({ length: n }, (_, k) => k).filter((v) => v !== from), t = [from];
+  while (left.length) { const v = left.reduce((a, b) => km(t[t.length - 1], b) < km(t[t.length - 1], a) - 1e-9 ? b : a); t.push(v); left.splice(left.indexOf(v), 1); }
+  const k = t.indexOf(0);
+  return [...t.slice(k), ...t.slice(0, k)];
+}
+function bound() {               // the lightest tree of the drops with tolls (Prim), D's two cheapest roads, and every toll back twice
+  const toll = MAPS[map].toll, cost = (u, v) => km(u, v) + toll[u] + toll[v], near = {};
+  let sum = 0;
+  for (let v = 2; v < n; v += 1) near[v] = cost(1, v);
+  while (Object.keys(near).length) {
+    const v = Number(Object.keys(near).reduce((a, b) => near[b] < near[a] ? b : a));
+    sum += near[v]; delete near[v];
+    for (const u of Object.keys(near)) near[u] = Math.min(near[u], cost(v, Number(u)));
+  }
+  const own = Array.from({ length: n - 1 }, (_, k) => cost(0, k + 1)).sort((a, b) => a - b);
+  return sum + own[0] + own[1] - 2 * toll.reduce((a, b) => a + b, 0);
+}
+function saves(a, b) {           // what it saves to turn the piece from stop a to stop b
+  const before = trip[a - 1], after = trip[(b + 1) % n];
+  return km(before, trip[a]) + km(trip[b], after) - km(before, trip[b]) - km(trip[a], after);
+}
+function best() {
+  let most = [1e-9, null];
+  for (let a = 1; a < n - 1; a += 1) for (let b = a + 1; b < n; b += 1) if (!(a === 1 && b === n - 1) && saves(a, b) > most[0]) most = [saves(a, b), [a, b]];
+  return most;
+}
+const at_best = () => length(trip) - bound() < 1e-6;
+function start(m, from) {
+  map = m; first = from; trip = nearest(MAPS[m].starts[from]); past = []; log = []; pick = [];
+  said = from === 0 ? 'This trip always went to the nearest drop that was left. Choose the first place of a piece that you want to turn.'
+    : `This trip went to the nearest place that was left, too, but it was begun at drop ${MAPS[m].starts[from]}.`;
+  show();
+}
+function choose(v) {
+  const k = trip.indexOf(v);
+  if (k === 0) { said = 'The depot stays where it is. Choose a drop.'; pick = []; }
+  else if (pick.length === 1 && pick[0] !== k) {
+    const [a, b] = [Math.min(pick[0], k), Math.max(pick[0], k)];
+    if (a === 1 && b === n - 1) { said = 'That is the whole trip. Driving it the other way round changes nothing.'; pick = []; }
+    else { pick = [a, b]; tell(); }
+  } else { pick = [k]; said = `The piece begins or ends at ${name(v)}. Now choose its other end.`; }
+  show();
+}
+function tell() {
+  const [a, b] = pick, d = saves(a, b), before = trip[a - 1], after = trip[(b + 1) % n];
+  const road = (u, v) => `<span class="road">${name(u)}–${name(v)}</span>`;
+  said = `The roads ${road(before, trip[a])} and ${road(trip[b], after)} go, and ${road(before, trip[b])} and ${road(trip[a], after)} come: `
+    + (Math.abs(d) < 0.05 ? 'about as long as before.' : `<span class="road">${round(Math.abs(d))} km</span> ${d > 0 ? 'shorter' : 'longer'}.`);
+}
+function verdict() {
+  if (at_best()) return '<strong>The two numbers are the same.</strong> Your trip is the shortest one, and this is a proof: nobody has to try another trip.';
+  if (!best()[1]) return `<strong>Stuck.</strong> No single turn makes this trip shorter. That does not mean that it is the best one: ${round(length(trip) - bound())} km are still open. Undo some turns and try others, or take another first trip.`;
+  return '';
+}
+function turn() {
+  const [a, b] = pick, d = saves(a, b), piece = trip.slice(a, b + 1);
+  past.push([trip, pick]);
+  trip = [...trip.slice(0, a), ...[...piece].reverse(), ...trip.slice(b + 1)];
+  log.push(`${piece.map(name).join(' ')}: ${round(Math.abs(d))} km ${d >= 0 ? 'shorter' : 'longer'}`);
+  pick = [];
+  said = verdict() || 'Turned. Is there another piece?';
+  show();
+}
+function line(u, v, colour, width, dash) {
+  const e = document.createElementNS(NS, 'line'), [a, b] = [spot(u), spot(v)];
+  for (const [k, x] of Object.entries({ x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: colour, 'stroke-width': width, 'stroke-linecap': 'round' })) e.setAttribute(k, x);
+  if (dash) e.setAttribute('stroke-dasharray', dash);
+  return e;
+}
+const spot = (v) => [44 + 35.6 * MAPS[map].at[v][0], 470 - 35.6 * MAPS[map].at[v][1]];
+function draw() {
+  const svg = document.createElementNS(NS, 'svg'), [a, b] = pick;
+  svg.setAttribute('viewBox', '0 0 800 500'); svg.setAttribute('role', 'group'); svg.setAttribute('aria-label', 'Map with the depot and 12 drops. Choose two drops.');
+  const gone = pick.length === 2 ? [a - 1, b] : [];
+  trip.forEach((v, k) => svg.append(gone.includes(k) ? line(v, trip[(k + 1) % n], '#C0392B', 4, '4 11') : line(v, trip[(k + 1) % n], pick.length === 2 && k >= a && k < b ? '#C98B00' : '#2C7E91', 6)));
+  if (pick.length === 2) { svg.append(line(trip[a - 1], trip[b], '#951A80', 6)); svg.append(line(trip[a], trip[(b + 1) % n], '#951A80', 6)); }
+  trip.forEach((v, k) => {
+    const g = document.createElementNS(NS, 'g'), c = document.createElementNS(NS, 'circle'), t = document.createElementNS(NS, 'text'), [x, y] = spot(v);
+    const inside = pick.length === 2 ? k >= a && k <= b : pick[0] === k;
+    for (const [q, z] of Object.entries({ cx: x, cy: y, r: 21, fill: v === 0 ? '#951A80' : inside ? '#FFF3D1' : '#FFFFFF', stroke: inside ? '#C98B00' : '#951A80', 'stroke-width': inside ? 5 : 3 })) c.setAttribute(q, z);
+    for (const [q, z] of Object.entries({ x, y: y + 8, 'text-anchor': 'middle', 'font-size': 23, 'font-weight': 'bold', fill: v === 0 ? '#FFFFFF' : '#3F3F3F' })) t.setAttribute(q, z);
+    t.textContent = name(v);
+    g.append(c, t); g.setAttribute('class', 'place'); g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0'); g.dataset.v = v;
+    g.setAttribute('aria-pressed', String(inside)); g.setAttribute('aria-label', v === 0 ? 'Depot' : `Drop ${v}, stop ${k} of the trip`);
+    g.onclick = () => choose(v);
+    g.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(v); const again = document.querySelector(`.place[data-v="${v}"]`); if (again) again.focus(); } };
+    svg.append(g);
+  });
+  el('map').replaceChildren(svg);
+}
+function show() {
+  document.querySelectorAll('[data-map]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.map) === map)));
+  draw();
+  el('order').textContent = `${trip.map(name).join(' ')} D`;
+  el('km').textContent = `${round(length(trip))} km`; el('bound').textContent = `${round(bound())} km`; el('gap').textContent = `${round(Math.max(0, length(trip) - bound()))} km`;
+  el('say').innerHTML = said; el('say').classList.toggle('done', at_best());
+  el('turn').disabled = pick.length !== 2; el('undo').disabled = !past.length; el('hint').disabled = at_best();
+  el('count').textContent = log.length; el('log').innerHTML = log.map((t) => `<li>${t}</li>`).join('');
+  el('tolls').innerHTML = `<tr><th scope="row">place</th>${MAPS[map].at.map((_, v) => `<th>${name(v)}</th>`).join('')}</tr><tr><th scope="row">toll, km</th>${MAPS[map].toll.map((x) => `<td>${String(x).replace('-', '−')}</td>`).join('')}</tr>`;
+}
+el('turn').onclick = turn;
+el('undo').onclick = () => { [trip] = past.pop(); log.pop(); pick = []; said = 'One turn taken back.'; show(); };
+el('hint').onclick = () => { const b = best()[1]; if (b) { pick = b; tell(); said = `This turn saves most. ${said}`; } else said = verdict(); show(); };
+el('other').onclick = () => start(map, (first + 1) % MAPS[map].starts.length);
+document.querySelectorAll('[data-map]').forEach((b) => { b.onclick = () => start(Number(b.dataset.map), 0); });
+start(0, 0);
+</script></body></html>

@@ -214,7 +214,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Everything here is optional and ungraded. Fifteen minutes or five hours both count; your results show on the leaderboards under your nickname.</p>
 <section id="main-challenge" class="level3">
 <h3 class="anchored" data-anchor-id="main-challenge">Main challenge</h3>
-<p>Each word gets a hash value by Horner’s rule (Levitin 6.5), with a = 1, b = 2, …, z = 26 and base 31, taken mod 101: h(w) = ((…((c₁ · 31 + c₂) · 31 + c₃) …) · 31 + cₖ) mod 101. The words are inserted in your order into an empty table of 101 cells with linear probing (Levitin 7.3): if a cell is taken, try the next one, wrapping around. Every cell inspected counts as one probe.</p>
+<p>Each word gets a hash address by Horner’s rule (Levitin 6.5), with a = 1, b = 2, …, z = 26 and base 31, taken mod 101: h(w) = ((…((c₁ · 31 + c₂) · 31 + c₃) …) · 31 + cₖ) mod 101. The words are inserted in your order into an empty table of 101 cells with linear probing (Levitin 7.3): if a cell is taken, try the next one, wrapping around. Every cell inspected counts as one probe.</p>
 <p><strong>Submit:</strong> exactly 50 different words of 1-12 lowercase letters (a-z). <strong>Score:</strong> the total number of probes for all 50 insertions. Higher is better.</p>
 <section id="hand-in-jam-the-hash-table" class="level4">
 <h4 class="anchored" data-anchor-id="hand-in-jam-the-hash-table">Hand in: Jam the hash table</h4>
